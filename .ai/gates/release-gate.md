@@ -9,6 +9,7 @@
 - Spec Gate、Design Gate、Implementation Gate 已通過或有明確豁免。
 - Required Independent Reviews與 `DELIVERY_ASSURANCE_GATE`已通過，且 evidence綁定目前 release candidate。
 - Unit / integration / E2E 測試依專案等級完成。
+- 依 [Development and Release](../WORKFLOW.md#development-and-release) 核對測試與獨立審查的 SHA，並確認預定部署版本與 GitHub 提交一致。
 - Security review 依 MVP / Standard / Formal 模式完成。
 - Migration、環境變數、外部服務與部署風險已確認。
 - Living Spec 已更新。
