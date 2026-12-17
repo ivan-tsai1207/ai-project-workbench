@@ -275,7 +275,8 @@ Bootstrap Manifest 是「哪些 Framework artifacts 應進入 Project Repo」的
 ```text
 AGENTS.md
 CLAUDE.md                  # 僅在專案使用 Claude 時
-necessary .ai governance
+.ai/WORKFLOW.md
+other necessary .ai governance
 README.md                  # project-level
 canonical docs structure
 specs/
@@ -283,6 +284,8 @@ design/
 work-items/
 traceability/
 ```
+
+新專案的 `AGENTS.md` 保留對 [Development and Release](WORKFLOW.md#development-and-release) 的引用，路徑為 `.ai/WORKFLOW.md#development-and-release`。初始化時一併核對該檔案與區段可從專案根目錄解析。
 
 必要 `.ai` governance 應由 manifest 明列，且只能包含 Project execution 所需的穩定治理文件。不得預設複製：
 

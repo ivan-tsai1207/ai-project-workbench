@@ -139,6 +139,31 @@ Required reviews與 existing phase Gates完成後，Orchestrator建立 immutable
 
 Delivery Assurance PASS不自動 merge、release或 deploy；Human仍保留 business approval、accepted risk、high-risk side effect與 release / production decision。
 
+## Development and Release
+
+Codex 依已指派的 `IMPLEMENTER` Work Item 完成實作、測試與修正。採用 Claude 審查的專案，依既有 Role、Risk 與 Gate 指派 Claude 在獨立的 `REVIEWER` execution 審查同一版本。需要的其他 Reviewer Profile 仍由既有規則決定。
+
+1. **開發。** 依 Work Item 確認驗收條件、影響範圍和測試方式，沿用專案的 Git 分支策略。完成實作並做 Maker Self Review。
+2. **先推 GitHub，再驗證。** 推送到 GitHub 的工作分支並核對遠端 commit SHA。使用該提交的乾淨 checkout 或 CI 執行適用的建置、型別檢查、lint、自動測試和功能驗收。UI 變更走一遍使用者流程，資料庫變更在測試庫演練遷移及還原。記錄 SHA、指令或 CI run、結果，以及未執行項目的原因與影響。
+3. **送 Claude 獨立審查。** 提供 GitHub 提交連結、diff、Work Item 驗收條件與測試證據。審查人員在指派的 Read Scope 內核對需求、回歸風險與測試缺口，在既有審查紀錄留下 SHA、artifact hash、finding 和 `PASS / REQUEST_CHANGES / BLOCK`。列清楚親自執行的測試與程式碼查閱結果。
+4. **修正並重驗。** 測試失敗或有阻擋 finding 時，退回對應 owner 修正。推送新提交後，對新 SHA 重跑必要驗證與獨立審查。PR 合併產生新 SHA 時，也以實際預定部署的 SHA 重新驗證和審查。
+5. **核准後上線。** 依 [Release Gate](gates/release-gate.md) 確認必要測試、獨立審查、既有 Gates 與 Delivery Assurance 均已通過。取得正式上線的 Human approval 後，由具部署權限的執行者依專案順序部署已驗證 SHA。有資料庫變更時，沿用已演練的遷移順序。
+6. **核對正式環境。** 比對正式站或服務的部署版本與 GitHub SHA，驗證本次變更的核心流程。記錄 GitHub 提交、測試結果、Claude 審查結論、正式網址或部署識別碼，以及待驗證項目。
+
+### Claude 審查交接
+
+```text
+請依已指派的 REVIEWER Work Item 與 Review Profile 獨立審查。
+
+Work Item、Review Profile 與 Gate
+GitHub 提交連結、完整 commit SHA、artifact hash 與 diff
+驗收條件、影響範圍與測試證據
+
+請核對規格符合性、既有功能影響與測試缺口。
+每項 finding 請附上檔案或行為、影響、重現方式與證據。
+回報同一 SHA、PASS / REQUEST_CHANGES / BLOCK，並列出實際執行的檢查。
+```
+
 ## 交接規則
 
 - ChatGPT / Product Architect 產出或更新規格，不直接產出未授權 UI 或 code。
