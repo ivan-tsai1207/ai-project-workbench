@@ -41,11 +41,11 @@ CODE / TEST
   ↓
 Maker Self Review
   ↓
-推送 GitHub 工作分支 / 核對 SHA
+推送 GitHub 工作分支並核對遠端 SHA
   ↓
-GitHub Actions CI / 已建立 CI 時執行完整測試套件
+已建立 GitHub Actions CI 時，由 CI 對已推送的 SHA 執行完整測試套件
   ↓
-獨立 TECH_REVIEWER / 尚未建立 CI 時執行完整測試套件
+獨立 TECH_REVIEWER（Claude）審查已推送的 SHA（repo 尚未建立 GitHub Actions CI 時，由 Claude 對該 SHA 執行完整測試套件）
   ↓
 QA_REVIEWER / SECURITY_REVIEWER when required by Risk
   ↓

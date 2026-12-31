@@ -357,7 +357,7 @@ Harness
 Design output 必須區分：
 
 - Git-tracked Design Contract 包含 Screen Spec、Design Source Map、Design Tokens 與 UX flow。UI 視覺依 [Apple 設計規範](WORKFLOW.md#apple-設計規範) 定義。
-- 設計來源包含 Figma、Claude Design hosted artifact、HTML / React prototype 或其他工具產物。原型可納入版本控制作為功能參考。
+- 設計來源包含 Figma、Claude Design hosted artifact、HTML / React prototype 或其他工具產物。原型可納入版本控制，但只作為功能參考。
 
 設計來源必須登錄於 `design/<feature>/Design_Source_Map.md`，並由 UX Designer 將適用的功能資訊轉入 canonical Screen Spec。
 

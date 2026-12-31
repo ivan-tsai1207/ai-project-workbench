@@ -58,10 +58,13 @@
 ## Gate
 
 - `SPEC_GATE`：PRD、Architecture / SDD、Feature Spec 不得互相矛盾，且需有獨立 `SPEC_REVIEWER` evidence。
-- `DESIGN_GATE`：Screen、Action、State 必須可追溯到 requirement，且需有獨立 `UX_REVIEWER` evidence。
+- `DESIGN_GATE` 要求 Screen、Action、State 可追溯到 requirement，並有獨立 `UX_REVIEWER` evidence。有 UI 的專案以 `apple-design` 為預設設計標準，審查須逐項記錄對比、深色模式、減少動態效果、點擊目標尺寸與螢幕閱讀器的檢查與證據。詳見 [Design Gate](.ai/gates/design-gate.md) 與 [Apple 設計規範](.ai/WORKFLOW.md#apple-設計規範)。
 - `IMPLEMENTATION_GATE`：Code 必須符合 Feature Spec、Design Contract 與 Work Item，且至少需有獨立 `TECH_REVIEWER` evidence；QA / Security依 Risk決定。
 - `DELIVERY_ASSURANCE_GATE`：獨立確認 Maker / Checker / Assurer separation、required reviews、findings與 evidence完整性。
 - `RELEASE_GATE`：只有 required Delivery Assurance通過，且測試、資安、traceability與Living Spec完成後，才可成為 release候選。
+
+- **三層測試分工。** 實作者執行 build、typecheck、lint 與本次變更相關的測試。GitHub Actions CI 對實際推送的 SHA 執行完整測試套件。審查者（Claude）讀取同一 SHA 的 CI 結果並審查程式碼。有 UI 變更時，走查受影響的使用者流程並做 Apple 設計審查。repo 尚未建立 GitHub Actions CI 時，Claude 在已推送 SHA 的乾淨 checkout 執行完整測試套件。審查者一次列出本輪所有測試失敗、程式問題與設計問題。詳見 [三層測試分工](.ai/WORKFLOW.md#三層測試分工)。
+- **先推 GitHub，再驗證。** 完成 Maker Self Review 後，推送工作分支並核對遠端 SHA。工作分支的推送應在獨立審查前進行，CI 驗證與獨立審查都以已推送的 SHA 為準。一般開發禁止直接推送 `main` 與 force push。詳見 [Development and Release](.ai/WORKFLOW.md#development-and-release)。
 
 Reviewer decision使用 `PASS / REQUEST_CHANGES / BLOCK`；GateResult使用 `PASS / FAILED / NEEDS_CLARIFICATION`，不得混用。Required Reviewer set由 Orchestrator / Harness依 Work Item、Risk與 artifact type計算，Agent不得自行選擇或省略。
 
