@@ -356,10 +356,10 @@ Harness
 
 Design output 必須區分：
 
-- Git-tracked Design Contract：Screen Spec、Design Source Map、Design Tokens、UX flow，以及適合納入版本控制的 HTML / React prototype。
-- External design source：Figma、Claude Design hosted artifact 或其他外部工具產物。
+- Git-tracked Design Contract 包含 Screen Spec、Design Source Map、Design Tokens 與 UX flow。UI 視覺依 [Apple 設計規範](WORKFLOW.md#apple-設計規範) 定義。
+- 設計來源包含 Figma、Claude Design hosted artifact、HTML / React prototype 或其他工具產物。原型可納入版本控制作為功能參考。
 
-External design source 必須登錄於 `design/<feature>/Design_Source_Map.md`。Raw external artifact 不得取代 canonical Screen Spec。
+設計來源必須登錄於 `design/<feature>/Design_Source_Map.md`，並由 UX Designer 將適用的功能資訊轉入 canonical Screen Spec。
 
 ### 12.2 Implementation Dispatch
 
@@ -370,12 +370,15 @@ Harness
 → Role = IMPLEMENTER
 → selected compatible adapter
 → source code and tests in Project Repo
+→ Maker Self Review
+→ 推送 GitHub 工作分支並核對 SHA
+→ 已建立 GitHub Actions CI 時執行完整測試套件
 → independent TECH_REVIEWER
 → QA_REVIEWER / SECURITY_REVIEWER as required by Risk
 → IMPLEMENTATION_GATE
 ```
 
-Source code 必須保存在 Project Repo 的 `src/**`、`app/**`、`tests/**`、`migrations/**` 或 Architecture 定義的等價路徑，不得只留在 Claude、Codex 或其他 Agent session。
+Source code 必須保存在 Project Repo 的 `src/**`、`app/**`、`tests/**`、`migrations/**` 或 Architecture 定義的等價路徑，不得只留在 Claude、Codex 或其他 Agent session。repo 尚未建立 CI 時，由 Claude 對已推送 SHA 執行完整測試套件。交接依 [Development and Release](WORKFLOW.md#development-and-release)。
 
 ## 13. Internal Work Items and Agent Selection
 

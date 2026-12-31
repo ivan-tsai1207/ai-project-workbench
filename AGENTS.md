@@ -34,7 +34,8 @@
 
 - Authority 與衝突處理：`.ai/AUTHORITY.md`
 - Lifecycle 與 handoff：`.ai/WORKFLOW.md`
-- 開發、測試、Claude 審查與上線依 [Development and Release](.ai/WORKFLOW.md#development-and-release)。
+- 三層測試分工、先推送工作分支再驗證、Claude 審查與上線依 [Development and Release](.ai/WORKFLOW.md#development-and-release)。
+- 有 UI 的專案依 [Apple 設計規範](.ai/WORKFLOW.md#apple-設計規範) 設計與審查。實作 UI 前須讀取已安裝的 skill，安裝與載入見 [`apple-design`](skills/apple-design/README.md)。
 - Project Intake：`.ai/PROJECT_INTAKE_CONTRACT.md`
 - Runtime enforcement：`.ai/HARNESS_CONTRACT.md`
 - Role / Reviewer Profile：`.ai/roles/**`

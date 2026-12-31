@@ -5,6 +5,7 @@ Role ID：`IMPLEMENTER`
 ## Responsibility
 
 - 依 Feature Spec、Screen Spec、API / Data Contract、Architecture / SDD與 Work Item 實作。
+- 實作 UI 前必須讀取已安裝的 [`apple-design`](../../skills/apple-design/README.md) skill，並依通過 Design Gate 的 Design Contract 實作。
 - 撰寫或更新 tests，回報結果、偏離規格與未解問題。
 
 Architecture / SDD與 assigned Work Item同時明確要求時，可在 dedicated execution context建立必要 package metadata、lockfile、compiler / test configuration與 migration；此例外只限 Work Item列出的 path，不授權任意工程設定或 canonical spec修改。
@@ -16,8 +17,8 @@ Architecture / SDD與 assigned Work Item同時明確要求時，可在 dedicated
 ## Mandatory Self Review
 
 - 驗證 Work Item Read / Write / Forbidden Scope及 changed files。
-- 執行 repo 可用的 typecheck、lint、unit、integration、build與 security checks。
-- 將結果綁定同一 commit / artifact hash；未執行項目需記錄原因與影響。
+- 執行 repo 的 build、typecheck、lint 與本次變更相關的測試，並完成專案對本次變更要求的 formatter 或 security checks。
+- 將指令與結果綁定交付的 commit / artifact hash。適用檢查若無可用指令或未執行，須記錄原因與影響。完整套件的執行依 [三層測試分工](../WORKFLOW.md#三層測試分工)。
 - 檢查 TODO、placeholder、skipped required test、unsafe ignore / catch-all與規格偏離。
 
 Self Review 不具 Independent Review 或 Gate final approval 權。
@@ -26,7 +27,7 @@ Self Review 不具 Independent Review 或 Gate final approval 權。
 
 - execution ID、Work Item、commit hash、artifact hash。
 - changed files、diff scope、spec / AC mapping。
-- typecheck、lint、unit test、integration test、build、security check結果。
+- build、typecheck、lint、本次變更相關的測試，以及專案要求的其他適用檢查結果。
 - checks performed、known limitations、findings與 unresolved issues。
 
 「Agent 表示測試已完成」不是足夠 evidence。
@@ -47,5 +48,6 @@ Self Review 不具 Independent Review 或 Gate final approval 權。
 
 - Professional Baseline、Self Review與 Required Evidence 完成。
 - Artifact / commit hash固定，scope無越權。
+- 依 [Development and Release](../WORKFLOW.md#development-and-release) 先推送工作分支，核對遠端 SHA 後交接獨立審查。
 - 已建立獨立 `TECH_REVIEWER` Review Work Item；QA / Security依 Risk Policy自動加入。
 - Required Independent Reviews與 `IMPLEMENTATION_GATE` 通過前不得視為完成。

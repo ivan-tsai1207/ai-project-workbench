@@ -13,11 +13,13 @@ Parent Role：`REVIEWER`
 - Structure、maintainability、testability、dependency與 supply-chain impact。
 - Performance、concurrency、resource、backward compatibility與 migration risk。
 - Dead code、unsafe shortcut、technical debt與 unauthorized change。
-- Diff scope、build / typecheck / test evidence綁定同一 commit / artifact hash。
+- 核對 diff scope 與實作者的 build、typecheck、lint 和變更相關測試證據，確認均綁定已推送的 commit SHA 與受審 artifact hash。
+- 讀取同一 SHA 的 GitHub Actions 完整測試套件結果。repo 尚未建立 CI 時，依 [三層測試分工](../../WORKFLOW.md#三層測試分工) 對該 SHA 執行完整套件並記錄結果。
+- 有 UI 變更時，針對該 SHA 走一遍受影響的使用者流程，並依 [Apple 設計規範](../../WORKFLOW.md#apple-設計規範) 逐項記錄 UI 檢查與證據。
 
 ## Required Evidence
 
-Reviewed commit / artifact hash、Maker execution ID、changed files、diff scope、technical checks與 findings。
+記錄 reviewed commit / artifact hash、Maker execution ID、changed files、diff scope、technical checks、CI run 或完整套件的執行指令與結果。列出實際走查的 UI 流程與各項 Apple 設計檢查結果（如適用），一次回報本輪所有測試失敗、程式問題與設計問題。
 
 ## Decision and Escalation
 

@@ -18,14 +18,17 @@
 
 - 一般 Agent 不直接修改 `main` 或 `develop`。
 - 從最新 `develop` 建立 work branch。
-- Work branch 完成後透過 PR merge 回 `develop`。
+- Work branch 透過 PR merge 回 `develop`，合併須符合既有 Gate 與核准要求。
 - Release 需取得核准後，才能由 `develop` merge / release 到 `main`。
-- Push 或建立 PR 前同步 target branch，並執行 repository 定義的必要檢查。
+- 推送工作分支前同步 target branch，涉及程式碼時先完成 Maker Self Review。接著推送 GitHub 並核對遠端 SHA，再依 [Development and Release](../.ai/WORKFLOW.md#development-and-release) 執行 CI 與獨立審查。推送工作分支是審查前的預期步驟。
+- 一般開發禁止直接推送 `main` 與 force push。
 - PR 內容需包含概要、更新內容、影響範圍、測試結果、風險與注意事項。
 
 ```text
 develop
 → work branch
+→ 推送工作分支並核對 SHA
+→ CI 與獨立審查
 → PR
 → develop
 → release approval

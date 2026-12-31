@@ -39,7 +39,13 @@ Codex / Implementer：受約束的實作
   ↓
 CODE / TEST
   ↓
-Maker Self Review / Independent TECH_REVIEWER
+Maker Self Review
+  ↓
+推送 GitHub 工作分支 / 核對 SHA
+  ↓
+GitHub Actions CI / 已建立 CI 時執行完整測試套件
+  ↓
+獨立 TECH_REVIEWER / 尚未建立 CI 時執行完整測試套件
   ↓
 QA_REVIEWER / SECURITY_REVIEWER when required by Risk
   ↓
@@ -141,12 +147,20 @@ Delivery Assurance PASS不自動 merge、release或 deploy；Human仍保留 busi
 
 ## Development and Release
 
-Codex 依已指派的 `IMPLEMENTER` Work Item 完成實作、測試與修正。採用 Claude 審查的專案，依既有 Role、Risk 與 Gate 指派 Claude 在獨立的 `REVIEWER` execution 審查同一版本。需要的其他 Reviewer Profile 仍由既有規則決定。
+Codex 依已指派的 `IMPLEMENTER` Work Item 完成實作與修正。Claude 依既有 Role、Risk 與 Gate 在獨立的 `REVIEWER` execution 審查。Orchestrator / Harness 依既有規則指派 Reviewer Profile，各 execution 維持各自的責任與證據。
 
-1. **開發。** 依 Work Item 確認驗收條件、影響範圍和測試方式，沿用專案的 Git 分支策略。完成實作並做 Maker Self Review。
-2. **先推 GitHub，再驗證。** 推送到 GitHub 的工作分支並核對遠端 commit SHA。使用該提交的乾淨 checkout 或 CI 執行適用的建置、型別檢查、lint、自動測試和功能驗收。UI 變更走一遍使用者流程，資料庫變更在測試庫演練遷移及還原。記錄 SHA、指令或 CI run、結果，以及未執行項目的原因與影響。
-3. **送 Claude 獨立審查。** 提供 GitHub 提交連結、diff、Work Item 驗收條件與測試證據。審查人員在指派的 Read Scope 內核對需求、回歸風險與測試缺口，在既有審查紀錄留下 SHA、artifact hash、finding 和 `PASS / REQUEST_CHANGES / BLOCK`。列清楚親自執行的測試與程式碼查閱結果。
-4. **修正並重驗。** 測試失敗或有阻擋 finding 時，退回對應 owner 修正。推送新提交後，對新 SHA 重跑必要驗證與獨立審查。PR 合併產生新 SHA 時，也以實際預定部署的 SHA 重新驗證和審查。
+### 三層測試分工
+
+| 執行者 | 責任 |
+|---|---|
+| 實作者（Codex） | 在 Maker Self Review 執行 build、typecheck、lint 與本次變更相關的測試，將指令與結果綁定交付 commit。 |
+| GitHub Actions CI | 對實際推送到 GitHub 的 commit SHA 執行專案完整測試套件，並保存 CI run 連結與結果。 |
+| 審查者（Claude） | 讀取同一 SHA 的 CI 結果、審查程式碼。有 UI 變更時走一遍受影響的使用者流程，並做 Apple 設計審查。repo 尚未建立 GitHub Actions CI 時，由 Claude 在該已推送 SHA 的乾淨 checkout 執行完整測試套件。一次列出本輪發現的所有測試失敗、程式問題與設計問題。 |
+
+1. **開發。** 依 Work Item 確認驗收條件、影響範圍與測試方式，沿用專案的 Git 分支策略。完成實作與 Maker Self Review，記錄未執行的適用檢查及原因與影響。
+2. **先推 GitHub，再驗證。** 完成 Maker Self Review 後，推送工作分支並核對遠端 commit SHA。工作分支的推送是 CI 與獨立審查的前置步驟，允許並應在審查通過前執行。一般開發禁止直接推送 `main` 與 force push，合併依既有 Git 規則與核准程序辦理。
+3. **送 Claude 獨立審查。** 提供 GitHub 提交連結、diff、Work Item 驗收條件與實作者的測試證據。Claude 核對該 SHA 的 CI 結果，或在 repo 尚未建立 CI 時親自跑完整套件，再依指派的 Read Scope 完成程式碼與適用的 UI 審查。資料庫變更仍須在測試庫演練遷移及還原，並提供同一 SHA 的證據。審查紀錄須附 SHA、artifact hash、CI run 或執行指令、親自走查的流程、finding 與 `PASS / REQUEST_CHANGES / BLOCK`。應有的 CI 結果缺失或 SHA 不符時，須列為 finding。
+4. **整批修正並重驗。** Claude 在一份交接報告列出該輪所有問題，保留各指派 Profile 的審查證據。實作者一次修正本輪退回的程式、測試與 UI 實作問題，再整批送回複審。需變更正式規格或 Design Contract 的 finding 依既有責任退回對應 owner。修正後推送新提交，對新 SHA 重做三層驗證與獨立審查。PR 合併產生新 SHA 時，也以實際預定部署的 SHA 重新驗證和審查。
 5. **核准後上線。** 依 [Release Gate](gates/release-gate.md) 確認必要測試、獨立審查、既有 Gates 與 Delivery Assurance 均已通過。取得正式上線的 Human approval 後，由具部署權限的執行者依專案順序部署已驗證 SHA。有資料庫變更時，沿用已演練的遷移順序。
 6. **核對正式環境。** 比對正式站或服務的部署版本與 GitHub SHA，驗證本次變更的核心流程。記錄 GitHub 提交、測試結果、Claude 審查結論、正式網址或部署識別碼，以及待驗證項目。
 
@@ -159,7 +173,10 @@ Work Item、Review Profile 與 Gate
 GitHub 提交連結、完整 commit SHA、artifact hash 與 diff
 驗收條件、影響範圍與測試證據
 
-請核對規格符合性、既有功能影響與測試缺口。
+請核對同一 SHA 的 CI 結果、規格符合性、既有功能影響與測試缺口。
+repo 尚未建立 CI 時，請對同一 SHA 執行完整測試套件。
+有 UI 變更時，請走一遍使用者流程並逐項記錄 Apple 設計審查。
+請一次回報所有測試失敗、程式問題與設計問題。
 每項 finding 請附上檔案或行為、影響、重現方式與證據。
 回報同一 SHA、PASS / REQUEST_CHANGES / BLOCK，並列出實際執行的檢查。
 ```
@@ -191,9 +208,15 @@ Codex Implementation
 
 - Raw design source 不能直接成為 Source of Truth。
 - Raw design source 不得覆蓋 canonical Product Vision、PRD、SRS、Architecture、SDD 或 Feature Spec。
-- Claude design output 與 HTML prototype 只能作為 design input、visual reference 或 implementation reference。
+- 原型只作為功能參考，用於理解使用者任務、流程與狀態。視覺設計依下列 Apple 設計規範制定，並寫入正式 Design Contract。
 - 交給 Codex 實作前，必須先登錄於 `design/<feature>/Design_Source_Map.md`，並轉成 `design/<feature>/screens/<SCREEN-ID>.md` 或其他明確 Design Contract。
 - 若 design source 包含未授權功能、API、欄位、角色、權限或流程，必須提出 Change Request。
+
+### Apple 設計規範
+
+- 凡具備 UI 的專案皆以 [`apple-design`](../skills/apple-design/README.md) 為預設設計標準。UX Designer 依此定義視覺、互動與無障礙行為，並反映在 Screen Spec 與 Design Tokens。實作者在實作 UI 前必須先讀取已安裝的 `apple-design` skill，依通過 Design Gate 的 Design Contract 實作。
+- 獨立審查報告至少逐項記錄對比（contrast）、深色模式（dark mode）、減少動態效果（reduced motion）、點擊目標尺寸（tap target size）、螢幕閱讀器（screen reader）。每項列出檢查的畫面或元件、方法、結果與證據。Design Gate 階段以設計產物的具體規格為證據，實作審查則對已推送 SHA 的可運行 UI 走查。
+- 遇到無法驗證或不適用的項目，須逐項說明原因與影響。僅填整體 `PASS` 無法證明已逐項檢查。
 
 ## Canonical Spec Update
 

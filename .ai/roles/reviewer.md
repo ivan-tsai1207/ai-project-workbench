@@ -72,6 +72,8 @@ Status：`OPEN / RESOLVED / ACCEPTED_RISK / SUPERSEDED`。
 
 使用 `templates/Agent_Review_Log.md`，至少記錄 review profile、risk、Maker / Reviewer execution IDs、Work Item、artifact / hash、spec references、checks、tests、findings、known limitations、decision與 timestamp。
 
+實作審查依 [Development and Release](../WORKFLOW.md#development-and-release) 核對 GitHub 上的 commit SHA，並在同輪交接一次回報所有發現。涉及 UI 時，依 [Apple 設計規範](../WORKFLOW.md#apple-設計規範) 逐項記錄所做的檢查。
+
 Reviewer預設 read-only；只可在 Work Item明確授權時寫入指定 review evidence path，不得同時取得被審查 artifact write permission。
 
 ## Escalation and Handoff
