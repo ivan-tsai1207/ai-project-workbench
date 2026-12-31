@@ -1,0 +1,80 @@
+name: 前後端 CI（Postgres）
+
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '24'
+  FRONTEND_DIR: frontend
+  BACKEND_DIR: backend
+
+jobs:
+  frontend:
+    name: 前端
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.FRONTEND_DIR }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: ${{ env.FRONTEND_DIR }}/package-lock.json
+      - name: 安裝相依套件
+        run: npm ci
+      - name: 建置
+        run: npm run build
+      - name: 型別檢查
+        run: npm run typecheck
+      - name: 執行測試
+        run: npm test
+
+  backend:
+    name: 後端
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.BACKEND_DIR }}
+    env:
+      DATABASE_URL: postgresql://ci_user:ci_test_only_password@127.0.0.1:5432/ci_test
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: ci_user
+          POSTGRES_PASSWORD: ci_test_only_password
+          POSTGRES_DB: ci_test
+        ports:
+          - '5432:5432'
+        options: >-
+          --health-cmd "pg_isready -U ci_user -d ci_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: ${{ env.BACKEND_DIR }}/package-lock.json
+      - name: 安裝相依套件
+        run: npm ci
+      - name: 建置
+        run: npm run build
+      - name: 型別檢查
+        run: npm run typecheck
+      - name: 執行測試
+        run: npm test

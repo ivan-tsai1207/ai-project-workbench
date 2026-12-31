@@ -157,6 +157,8 @@ Codex 依已指派的 `IMPLEMENTER` Work Item 完成實作與修正。Claude 依
 | GitHub Actions CI | 對實際推送到 GitHub 的 commit SHA 執行專案完整測試套件，並保存 CI run 連結與結果。 |
 | 審查者（Claude） | 讀取同一 SHA 的 CI 結果、審查程式碼。有 UI 變更時走一遍受影響的使用者流程，並做 Apple 設計審查。repo 尚未建立 GitHub Actions CI 時，由 Claude 在該已推送 SHA 的乾淨 checkout 執行完整測試套件。一次列出本輪發現的所有測試失敗、程式問題與設計問題。 |
 
+新專案可採用 [GitHub Actions CI 範本](../templates/ci/README.md)，讓 CI 對實際推送的 SHA 執行專案完整測試套件。repo 尚未建立 CI 時，由審查者（Claude）在同一 SHA 的乾淨 checkout 執行完整套件。
+
 1. **開發。** 依 Work Item 確認驗收條件、影響範圍與測試方式，沿用專案的 Git 分支策略。完成實作與 Maker Self Review，記錄未執行的適用檢查及原因與影響。
 2. **先推 GitHub，再驗證。** 完成 Maker Self Review 後，推送工作分支並核對遠端 commit SHA。工作分支的推送是 CI 與獨立審查的前置步驟，允許並應在審查通過前執行。一般開發禁止直接推送 `main` 與 force push，合併依既有 Git 規則與核准程序辦理。
 3. **送 Claude 獨立審查。** 提供 GitHub 提交連結、diff、Work Item 驗收條件與實作者的測試證據。Claude 核對該 SHA 的 CI 結果，或在 repo 尚未建立 CI 時親自跑完整套件，再依指派的 Read Scope 完成程式碼與適用的 UI 審查。資料庫變更仍須在測試庫演練遷移及還原，並提供同一 SHA 的證據。審查紀錄須附 SHA、artifact hash、CI run 或執行指令、親自走查的流程、finding 與 `PASS / REQUEST_CHANGES / BLOCK`。應有的 CI 結果缺失或 SHA 不符時，須列為 finding。
@@ -180,6 +182,10 @@ repo 尚未建立 CI 時，請對同一 SHA 執行完整測試套件。
 每項 finding 請附上檔案或行為、影響、重現方式與證據。
 回報同一 SHA、PASS / REQUEST_CHANGES / BLOCK，並列出實際執行的檢查。
 ```
+
+#### Claude 審查額度用完
+
+Claude 的審查額度用完時，暫停該次獨立審查，等待額度重置後由 Claude 繼續審查。發現延遲時，須向派工者或 Ivan 回報原因與預計恢復時間。若重置時間未知，須明確回報並在確認後更新。實作者（Codex）絕對不得代替審查者審查自己的成果。
 
 ## 交接規則
 

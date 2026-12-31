@@ -1,0 +1,64 @@
+name: 前後端 CI
+
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '24'
+  FRONTEND_DIR: frontend
+  BACKEND_DIR: backend
+
+jobs:
+  frontend:
+    name: 前端
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.FRONTEND_DIR }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: ${{ env.FRONTEND_DIR }}/package-lock.json
+      - name: 安裝相依套件
+        run: npm ci
+      - name: 建置
+        run: npm run build
+      - name: 型別檢查
+        run: npm run typecheck
+      - name: 執行測試
+        run: npm test
+
+  backend:
+    name: 後端
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.BACKEND_DIR }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: ${{ env.BACKEND_DIR }}/package-lock.json
+      - name: 安裝相依套件
+        run: npm ci
+      - name: 建置
+        run: npm run build
+      - name: 型別檢查
+        run: npm run typecheck
+      - name: 執行測試
+        run: npm test
