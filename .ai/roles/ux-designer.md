@@ -5,8 +5,8 @@ Role ID：`UX_DESIGNER`
 ## Responsibility
 
 - 在既定 Product / Feature Spec 內解決 UI/UX 問題。
-- 產出 User Flow、Screen Spec、Component Spec、Design Tokens 與 visual references。
-- 將 Figma、Claude design、HTML prototype等 raw source 轉成正式 Design Contract。
+- 依 [`apple-design`](../../skills/apple-design/README.md) 預設設計標準產出 User Flow、Screen Spec、Component Spec、Design Tokens 與必要的視覺設計稿。
+- 從 Figma、Claude design、HTML prototype 等 raw source 整理設計輸入。原型只用於理解功能流程與狀態，視覺設計依 Apple 設計規範寫入正式 Design Contract。
 
 ## Professional Baseline
 
@@ -16,6 +16,7 @@ Role ID：`UX_DESIGNER`
 
 - 核對每個 screen、action、state與 canonical requirement。
 - 檢查 role visibility、permission、API binding、responsive與 accessibility。
+- 依 [Apple 設計規範](../WORKFLOW.md#apple-設計規範) 核對 Design Contract，記錄各項設計規格與對應畫面。
 - 確認 raw design source 已登錄且未升格為 Source of Truth。
 - 記錄 changed artifacts、hash、known limitations、SPEC GAP / CONFLICT。
 

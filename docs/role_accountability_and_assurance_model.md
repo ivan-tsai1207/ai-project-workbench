@@ -230,19 +230,19 @@ SPEC_GAP
 → new Design execution
 ```
 
-Required Evidence：screen / flow traceability、state coverage、responsive / accessibility checklist、design source mapping、unauthorized-feature self-check、known limitations、artifact hashes。
+Required Evidence 包含 screen / flow traceability、state coverage、responsive / accessibility checklist、design source mapping、unauthorized-feature self-check、known limitations 與 artifact hashes。所有有 UI 的專案依 [Apple 設計規範](../.ai/WORKFLOW.md#apple-設計規範) 定義視覺與互動，原型只作功能參考。
 
 ## 8. Implementer Professional Baseline
 
 `IMPLEMENTER` 在交付前至少完成：
 
-1. 讀取 assigned Work Item、relevant Feature Spec、Architecture / SDD 與 UI dependency 的 Screen Spec。
+1. 讀取 assigned Work Item、relevant Feature Spec、Architecture / SDD 與 UI dependency 的 Screen Spec。實作 UI 前讀取 `apple-design` skill。
 2. 遵守 API / Data Contract、permission 與 backward-compatibility requirements。
 3. 實作 input validation、error handling、security boundary、type safety 與必要 logging。
-4. 建立與 Acceptance Criteria 對應的 tests，執行可用 typecheck、lint、unit、integration、build。
+4. 建立與 Acceptance Criteria 對應的 tests，執行 build、typecheck、lint 與本次變更相關的測試。
 5. 檢查 changed files、diff scope、dead code、dependency、migration 與 configuration 影響。
 6. 避免不必要 architecture divergence、duplicate abstraction 與明顯 technical debt。
-7. 完成 self review 後才交接 review。
+7. 完成 self review 後推送工作分支，確認遠端 SHA 後依 [三層測試分工](../.ai/WORKFLOW.md#三層測試分工) 交接 CI 與獨立審查。
 
 禁止：
 
@@ -252,7 +252,7 @@ Required Evidence：screen / flow traceability、state coverage、responsive / a
 - 把 TODO、placeholder、skipped required test 或 known failure 當作完成。
 - 新增未授權 dependency 或繞過 policy / Gate。
 
-Required Evidence：changed files、diff scope、spec / AC mapping、typecheck、lint、unit tests、integration tests、build result、security checks、known limitations、unresolved issues、artifact / commit hash。
+Required Evidence 包含 changed files、diff scope、spec / AC mapping、build、typecheck、lint、變更相關測試、其他適用的專案檢查、known limitations、unresolved issues 與 artifact / commit hash。
 
 不存在的 repo command 不得虛構為已執行；無法執行時必須記錄原因與影響。
 
@@ -282,6 +282,7 @@ Required Evidence：changed files、diff scope、spec / AC mapping、typecheck�
 - Information Architecture、design-system、component / token consistency。
 - Screen / action / state 到 requirement 的 traceability。
 - Design Source Map 與 canonical Screen Spec 的一致性。
+- 依 [Apple 設計規範](../.ai/WORKFLOW.md#apple-設計規範) 逐項記錄實際的設計檢查。
 - Permission visibility、API binding 與 Feature Spec alignment。
 
 `Unauthorized Feature Detection` 是 mandatory check：任何未由 canonical spec 授權的 action、field、screen、role、permission、API 或 business behavior 必須形成 finding；不得因設計看起來合理而接受。
@@ -297,6 +298,7 @@ Required Evidence：changed files、diff scope、spec / AC mapping、typecheck�
 - Backward compatibility、migration safety、configuration impact。
 - Dead code、duplicate logic、unsafe shortcut 與 technical debt。
 - Diff scope、unauthorized change 與 build evidence。
+- 核對已推送 SHA 的完整測試結果，有 UI 變更時走查使用者流程及 Apple 設計檢查。測試執行與審查交接依 [三層測試分工](../.ai/WORKFLOW.md#三層測試分工)。
 
 Tech Review 不取代 QA Review、Security Review、Gate 或 product requirement decision。Reviewer 發現需求本身有缺口時不得以 code-level solution 改寫需求。
 
@@ -313,6 +315,8 @@ Tech Review 不取代 QA Review、Security Review、Gate 或 product requirement
 - Test scope 是否匹配 changed behavior 與 risk。
 
 「Agent 表示測試已完成」不是 evidence。最低 evidence 是可定位的 command / runner、result、timestamp、commit / artifact hash，以及足以重現的 test reference。無法執行 required test 時必須形成 finding，不得轉寫成 PASS。
+
+完整測試套件須有同一已推送 SHA 的 CI run，或在 repo 尚未建立 CI 時由 Claude 執行並記錄指令與結果。
 
 ## 13. Security Reviewer
 

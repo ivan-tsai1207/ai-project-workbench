@@ -72,6 +72,8 @@ Status：`OPEN / RESOLVED / ACCEPTED_RISK / SUPERSEDED`。
 
 使用 `templates/Agent_Review_Log.md`，至少記錄 review profile、risk、Maker / Reviewer execution IDs、Work Item、artifact / hash、spec references、checks、tests、findings、known limitations、decision與 timestamp。
 
+實作審查依 [Development and Release](../WORKFLOW.md#development-and-release) 核對 GitHub 上的 commit SHA，並在同輪交接一次回報所有發現。涉及 UI 時，依 [Apple 設計規範](../WORKFLOW.md#apple-設計規範) 逐項記錄所做的檢查。
+
 Reviewer預設 read-only；只可在 Work Item明確授權時寫入指定 review evidence path，不得同時取得被審查 artifact write permission。
 
 ## Escalation and Handoff
@@ -81,5 +83,6 @@ Reviewer預設 read-only；只可在 Work Item明確授權時寫入指定 review
 - Implementation / test correction退回 `IMPLEMENTER`，QA負責 re-review evidence。
 - Security finding由 Implementer或真正 owner修正，再由 `SECURITY_REVIEWER` re-review。
 - Cross-role conflict依 Authority找 owner，不採多數決。
+- Claude 的審查額度用完時，依 [Claude 審查額度用完](../WORKFLOW.md#claude-審查額度用完) 暫停審查，等額度重置後由 Claude 繼續。須向派工者或 Ivan 回報延遲原因與預計恢復時間，重置時間未知時先回報並在確認後更新。實作者（Codex）絕對不得代替審查者審查自己的成果。
 
 Artifact hash改變後，舊 PASS立即失效。Required review缺失、self approval、open blocking finding或 evidence不完整時不得交給 Gate作 PASS候選。

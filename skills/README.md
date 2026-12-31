@@ -12,6 +12,7 @@ Skills 屬於執行程序，不得覆蓋 `.ai/` 治理規則或 canonical projec
 - srs-writer
 - sdd-writer
 - architecture-writer
+- [`apple-design`](apple-design/README.md) 提供 UI 預設設計標準的來源與本機安裝方式。設計、實作與審查依 [Apple 設計規範](../.ai/WORKFLOW.md#apple-設計規範)。
 - agent-review
 - qa-test-planner
 - security-review

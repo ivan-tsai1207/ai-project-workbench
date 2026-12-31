@@ -40,4 +40,4 @@
 - 輸出沒有違反 Authority Hierarchy。
 - 產物可追溯到需求、Feature Spec、Design Contract 或 Work Item。
 - 已列出任何偏離、未解問題與風險。
-- 若涉及程式碼，已執行可用的 formatter、linter 或 tests；若無可用指令，需明確說明。
+- 若涉及程式碼，須依 [Development and Release](WORKFLOW.md#development-and-release) 完成三層測試分工並記錄證據。未執行的適用檢查須說明原因與影響。

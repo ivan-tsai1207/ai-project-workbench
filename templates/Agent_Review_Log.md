@@ -34,18 +34,20 @@ Canonical project path：`docs/08_agent_reviews/review_log.md`
 |---|---|---|---|---|
 |  |  |  |  | `PASS / FAILED / NOT_APPLICABLE` |
 
+涉及 UI 時，依 [Apple 設計規範](../.ai/WORKFLOW.md#apple-設計規範) 各填一列對比、深色模式、減少動態效果、點擊目標尺寸與螢幕閱讀器，並寫明畫面或元件、方法、證據與結果。實作審查另記錄實際走查的使用者流程。
+
 ## Tests Performed
 
 | Test Type | Command / Runner | Result | Evidence Reference |
 |---|---|---|---|
 | Typecheck |  |  |  |
 | Lint |  |  |  |
-| Unit Test |  |  |  |
-| Integration Test |  |  |  |
+| 本次變更相關的測試 |  |  |  |
 | Build |  |  |  |
-| Security Check |  |  |  |
+| 其他適用的專案檢查 |  |  |  |
+| 完整測試套件 | GitHub Actions CI 或 Claude（repo 尚未建立 CI 時） |  |  |
 
-Agent自述「測試都通過」不是足夠 evidence。測試 evidence必須可定位至 command / runner、result、timestamp及相同 artifact / commit hash；未執行時填理由與 impact。
+依 [三層測試分工](../.ai/WORKFLOW.md#三層測試分工) 填寫適用的測試列，標明親自執行或查閱既有結果。記錄 CI run 或執行指令、runner、結果、時間、相同 artifact / commit hash。未執行的適用檢查須記錄原因與影響。
 
 ## Implementer Scope Evidence
 

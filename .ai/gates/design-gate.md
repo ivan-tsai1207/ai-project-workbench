@@ -14,6 +14,8 @@
 - API binding 不超出既有 API contract。
 - States 包含 loading、empty、loaded、error、permission-denied 等必要狀態。
 - Responsive、accessibility、empty state 與 error behaviour 已定義。
+- 視覺與互動設計依 [`apple-design`](../../skills/apple-design/README.md) 記錄於 Design Contract，原型僅作功能參考。
+- 獨立 `UX_REVIEWER` 已依 [Apple 設計規範](../WORKFLOW.md#apple-設計規範) 逐項記錄對比、深色模式、減少動態效果、點擊目標尺寸與螢幕閱讀器的檢查與證據。
 - 存在獨立 `UX_REVIEWER` evidence，decision為 `PASS`且綁定目前 Design artifact hash。
 - Risk Policy要求的 Security Review已完成。
 
@@ -22,7 +24,8 @@
 - 新增未授權 screen、action、role、permission、API 或 business rule。
 - Design 與 Feature Spec / PRD 衝突。
 - Screen 無法追溯到需求。
-- Codex 直接依 raw Figma / Claude design / HTML prototype 實作，且未經 Design Gate。
+- 缺少適用的 Apple 設計規格或逐項審查證據。
+- Codex 以 raw Figma、Claude design 或 HTML prototype 取代 Design Contract 實作，或在 Design Gate 通過前開始實作 UI。
 - 缺少 required `UX_REVIEWER` / conditional Security evidence、artifact hash不符、self approval或存在 `OPEN BLOCKING` finding。
 
 ## Result Separation

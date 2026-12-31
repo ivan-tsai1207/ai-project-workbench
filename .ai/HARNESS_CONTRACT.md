@@ -431,7 +431,7 @@ final_status: string
 - Agent 不得修改、刪除或偽造 Harness 已記錄的 evidence。
 - 敏感資訊必須遮罩；不得將 secret 或 credential 寫入 audit log。
 
-Role Completion Evidence至少包含 execution ID、Work Item、Role、Review Profile、artifact / hash、spec references、checks、tests、findings、known limitations、result與 timestamp。Implementer還必須記錄 changed files、diff scope、typecheck、lint、unit / integration test、build、security check與 commit hash。Agent自述不是足夠 evidence。
+Role Completion Evidence 至少包含 execution ID、Work Item、Role、Review Profile、artifact / hash、spec references、checks、tests、findings、known limitations、result 與 timestamp。Implementer 還須記錄 changed files、diff scope、commit hash、build、typecheck、lint、本次變更相關的測試與專案要求的其他適用檢查。完整測試套件及獨立審查證據依 [三層測試分工](WORKFLOW.md#三層測試分工) 記錄並綁定實際推送的 SHA。
 
 Finding Severity只允許 `BLOCKING / MAJOR / MINOR / OBSERVATION`；Status只允許 `OPEN / RESOLVED / ACCEPTED_RISK / SUPERSEDED`。`ACCEPTED_RISK`必須引用既有 Governance授權的 Human / authority evidence，Agent不得自行決定。
 

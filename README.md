@@ -56,8 +56,11 @@ Code
 - `.ai/CONSTITUTION.md`：最高治理規則。
 - `.ai/AUTHORITY.md`：規格衝突時的權威順序。
 - `.ai/WORKFLOW.md`：ChatGPT / Claude / Codex 交接流程。
+- [Development and Release](.ai/WORKFLOW.md#development-and-release) 說明三層測試分工、先推送工作分支再驗證，以及獨立審查與發布交接。
+- [GitHub Actions CI 範本](templates/ci/README.md) 可用於三層測試分工的 CI 層，對實際推送的 SHA 執行完整測試套件。repo 尚未建立 CI 時，由審查者（Claude）對同一 SHA 執行完整套件。
 - `.ai/roles/`：角色邊界。
-- `.ai/gates/`：Spec / Design / Implementation / Release Gate。
+- `.ai/gates/`：SPEC → DESIGN → IMPLEMENTATION → DELIVERY_ASSURANCE → RELEASE。
+- [`apple-design` 安裝說明](skills/apple-design/README.md) 是 UI 預設設計標準的載入入口。設計與審查要求見 [Apple 設計規範](.ai/WORKFLOW.md#apple-設計規範)。
 - `templates/PRODUCT_VISION.md`：Product Vision 模板。
 - `templates/Feature_Spec.md`：Living Feature Spec 模板。
 - `templates/Screen_Spec.md`：UX Contract / Screen Spec 模板。

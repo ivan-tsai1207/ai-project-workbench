@@ -31,7 +31,9 @@ Canonical path：`design/<feature>/screens/<SCREEN-ID>.md`
 
 | Design Source ID | Source Type | Path / URL | Usage |
 |---|---|---|---|
-|  | Figma / Claude Design / HTML Prototype / Other |  | Visual reference / UX input / Implementation reference |
+|  | Figma / Claude Design / HTML Prototype / Other |  | 功能、流程或狀態參考 |
+
+原型只作為功能參考。版面、元件與 Design Tokens 依 [Apple 設計規範](../.ai/WORKFLOW.md#apple-設計規範) 定義。
 
 ## 5. Components
 
