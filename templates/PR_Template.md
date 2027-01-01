@@ -1,5 +1,7 @@
 # PR Template
 
+<!-- Commit 訊息與 PR 說明只寫這個改動或這支 PR 做了什麼。不要寫指示來源、人名、時間或背景經過。依下方「獨立審查」填寫必要審查資訊。撰寫規則見 ../.ai/WORKFLOW.md#commit-訊息與-pr-說明，合併權限見 ../.ai/WORKFLOW.md#pr-合併權限。 -->
+
 ## PR Title
 
 ```text

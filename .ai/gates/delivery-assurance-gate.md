@@ -39,4 +39,4 @@ Required Gates: DELIVERY_ASSURANCE_GATE
 
 Delivery Assurance review decision使用 `PASS / REQUEST_CHANGES / BLOCK`；本 GateResult只使用 `PASS / FAILED / NEEDS_CLARIFICATION`。
 
-Gate `PASS`只表示 delivery assurance完整，不自動 merge、release或 deploy，也不取代既有 Human approval。
+Gate `PASS`只表示 delivery assurance完整，不自動 merge、release或 deploy，也不取代既有 Human approval。PR 合併依 [PR 合併權限](../WORKFLOW.md#pr-合併權限)辦理。
