@@ -17,6 +17,7 @@
 - 視覺與互動設計依 [`apple-design`](../../skills/apple-design/README.md) 記錄於 Design Contract，原型僅作功能參考。
 - 獨立 `UX_REVIEWER` 已依 [Apple 設計規範](../WORKFLOW.md#apple-設計規範) 逐項記錄對比、深色模式、減少動態效果、點擊目標尺寸與螢幕閱讀器的檢查與證據。
 - 存在獨立 `UX_REVIEWER` evidence，decision為 `PASS`且綁定目前 Design artifact hash。
+- 以工具、工作階段與 execution ID 核對 Maker 與 Checker 為不同執行者，Checker 未參與製作且未重用 Maker context。Codex 備援須核對 [Claude 額度用完的確認紀錄、全新工作階段與 PR 註記](../WORKFLOW.md#claude-審查額度用完)。
 - Risk Policy要求的 Security Review已完成。
 
 ## Fail 條件

@@ -4,6 +4,8 @@ Parent Role：`REVIEWER`
 
 ## Independence
 
+- 依 [Workflow](../../WORKFLOW.md#development-and-release) 核對審查指派與備援證據。統籌交接及 Codex 備援 PASS 均不得代替獨立 Delivery Assurance。
+
 Final Assurer不得參與原始 artifact production、直接修改 spec / design / code / tests、補寫缺失 evidence後自行批准，或取代 Human release / production decision。
 
 ## Entry Criteria

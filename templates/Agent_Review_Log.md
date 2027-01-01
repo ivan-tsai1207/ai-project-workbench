@@ -10,6 +10,8 @@ Canonical project path：`docs/08_agent_reviews/review_log.md`
 |---|---|
 | Evidence ID | `<evidence-id>` |
 | Execution ID | `<execution-id>` |
+| Maker / Checker | 各自的執行者、工具、工作階段及 execution ID |
+| Codex 備援（僅 Claude 額度用完） | 記錄 Claude 額度用完的確認時間與來源（可引用既有 Notes 或證據），另開新工作階段，附載明「因 Claude 額度用完改由 Codex 審查」的 PR 連結，未使用填 N/A |
 | Work Item | `work-items/<WORK-ITEM-ID>.md` |
 | Role | `<PRODUCT_ARCHITECT \| UX_DESIGNER \| IMPLEMENTER \| REVIEWER>` |
 | Review Profile | `<canonical-profile-or-N/A>` |
@@ -45,7 +47,7 @@ Canonical project path：`docs/08_agent_reviews/review_log.md`
 | 本次變更相關的測試 |  |  |  |
 | Build |  |  |  |
 | 其他適用的專案檢查 |  |  |  |
-| 完整測試套件 | GitHub Actions CI 或 Claude（repo 尚未建立 CI 時） |  |  |
+| 完整測試套件 | GitHub Actions CI 或獲指派的獨立審查者（repo 尚未建立 CI 時） |  |  |
 
 依 [三層測試分工](../.ai/WORKFLOW.md#三層測試分工) 填寫適用的測試列，標明親自執行或查閱既有結果。記錄 CI run 或執行指令、runner、結果、時間、相同 artifact / commit hash。未執行的適用檢查須記錄原因與影響。
 

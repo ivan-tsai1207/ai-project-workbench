@@ -56,6 +56,7 @@ Code
 - `.ai/CONSTITUTION.md`：最高治理規則。
 - `.ai/AUTHORITY.md`：規格衝突時的權威順序。
 - `.ai/WORKFLOW.md`：ChatGPT / Claude / Codex 交接流程。
+- 平常由 Grok Bot（Mia）統籌，僅在其額度用完時由 ChatGPT Dot 接手執行至結案。平常由 Claude 審查。僅確認 Claude 額度用完時，才可由未參與製作的獨立執行者另開 Codex 新工作階段獨立審查同一 SHA，PR 須註明「因 Claude 額度用完改由 Codex 審查」。一般錯誤或延遲不適用。詳見[派工與驗收](.ai/WORKFLOW.md#development-and-release)。
 - [Development and Release](.ai/WORKFLOW.md#development-and-release) 說明三層測試分工、先推送工作分支再驗證，以及獨立審查與發布交接。
 - [GitHub Actions CI 範本](templates/ci/README.md) 可用於三層測試分工的 CI 層，對實際推送的 SHA 執行完整測試套件。repo 尚未建立 CI 時，由獲指派的獨立審查者對同一 SHA 執行完整套件。
 - `.ai/roles/`：角色邊界。

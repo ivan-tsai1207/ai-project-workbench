@@ -316,7 +316,7 @@ Tech Review 不取代 QA Review、Security Review、Gate 或 product requirement
 
 「Agent 表示測試已完成」不是 evidence。最低 evidence 是可定位的 command / runner、result、timestamp、commit / artifact hash，以及足以重現的 test reference。無法執行 required test 時必須形成 finding，不得轉寫成 PASS。
 
-完整測試套件須有同一已推送 SHA 的 CI run，或在 repo 尚未建立 CI 時由 Claude 執行並記錄指令與結果。
+完整測試套件須有同一已推送 SHA 的 CI run，或在 repo 尚未建立 CI 時由獲指派的獨立審查者執行並記錄指令與結果。
 
 ## 13. Security Reviewer
 
@@ -644,7 +644,7 @@ Agent 不可選 Reviewer、降低 Risk、改 required checks 或跳過 Required 
 
 ### 26.1 Same Underlying Model Analysis
 
-同一 underlying model 可在資源受限情況下分別擔任 Maker 與 Checker，但只能在下列最低條件成立時提供有限的 execution independence：
+僅當 [Workflow](../.ai/WORKFLOW.md#claude-審查額度用完) 允許 Codex 備援時，才可由不同執行者以同一 Codex 工具分任 Maker 與 Checker。審查者不得參與製作或重用 Maker context，須另開全新工作階段並在 PR 留下指定註記。下列模型風險控制不另授予備援資格。
 
 - 不同 execution ID、role binding、context package 與 audit record。
 - Reviewer 只取得 canonical artifacts、Maker evidence 與必要 specs，不取得 Maker hidden assumptions 或未記錄 reasoning。
@@ -660,7 +660,7 @@ Agent 不可選 Reviewer、降低 Risk、改 required checks 或跳過 Required 
 
 | Risk | Diversity posture |
 |---|---|
-| `LOW` | Separate execution / role binding 即為最低要求；model diversity Optional |
+| `LOW` | Distinct executors (AI or human), separate sessions, execution IDs and role bindings required；model diversity Optional |
 | `MEDIUM` | 優先不同 review execution configuration；有可用選項時使用 independent model |
 | `HIGH` | 優先不同 model 或 vendor；無法做到時記錄 independence limitation 與補強 evidence |
 | `CRITICAL` | 強烈優先 different model / vendor 或 authorized human specialist review；policy 可設為 mandatory |

@@ -161,7 +161,9 @@ RECEIVED
 | Delivery Assurance Coordinator | 凍結 delivery candidate並建立 final assurance handoff | Required reviews、phase Gates、findings、candidate commit / manifest | Delivery candidate manifest、Delivery Assurance Work Item、release eligibility | Review Assignment Resolver、Finding Registry、Gate evidence | Governed manifest / Work Item write | Missing review、open blocking finding、stale hash或 conflict時 block |
 | Dispatch Coordinator | 依 Work Item Role 選擇 compatible adapter，呼叫 Task Execution Plane | Valid Work Item、repo identity、adapter capability inventory | Harness invocation、dispatch record | Harness Input Contract、adapter registry | Agent execution request only | 無 compatible adapter 或 Harness 拒絕時 `AGENT_DISPATCH_FAILED`，不得繞過 Harness |
 
-Role 決定 workflow authority；vendor 只決定 runtime adapter。`UX_DESIGNER` 可選 Claude-compatible adapter，`IMPLEMENTER` 可選 Codex 或 Claude-compatible adapter，`REVIEWER` 可選 review-capable adapter，但 vendor 不得修改 Role、Phase、Scope 或 Gate。
+Role 決定 workflow authority；vendor 只決定 runtime adapter。`UX_DESIGNER` 可選 Claude-compatible adapter，`IMPLEMENTER` 可選 Codex 或 Claude-compatible adapter，`REVIEWER` 須先符合 [Workflow 審查指派條件](../.ai/WORKFLOW.md#claude-審查額度用完) 才可使用相容的 review adapter，但 vendor 不得修改 Role、Phase、Scope 或 Gate。
+
+Only confirmed Claude quota exhaustion allows a Codex reviewer to issue a review PASS. The reviewer must be an independent executor (AI or human) who did not produce the artifact. Record the tool, fresh session, distinct execution ID and required PR notice. Never reuse Maker context. Adapter preference, errors and delays do not authorize fallback. A review PASS does not grant Gate approval or authorize a merge or production release.
 
 ### 2.3 Repository Provisioning and Bootstrap Architecture
 

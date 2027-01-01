@@ -49,6 +49,6 @@ Self Review 不具 Independent Review 或 Gate final approval 權。
 - Professional Baseline、Self Review與 Required Evidence 完成。
 - Artifact / commit hash固定，scope無越權。
 - 依 [Development and Release](../WORKFLOW.md#development-and-release) 先推送工作分支，核對遠端 SHA 後交接獨立審查。
-- Claude 的審查額度用完時，依 [Claude 審查額度用完](../WORKFLOW.md#claude-審查額度用完) 等額度重置後由 Claude 繼續審查。須向派工者或 Ivan 回報延遲原因與預計恢復時間，重置時間未知時先回報並在確認後更新。實作者（Codex）絕對不得代替審查者審查自己的成果。
+- 平常由 Claude 審查。僅在確認 Claude 額度用完時，依[額度備援](../WORKFLOW.md#claude-審查額度用完)由未參與製作的獨立執行者另開 Codex 新工作階段，獨立審查同一 SHA。PR 必須註明「因 Claude 額度用完改由 Codex 審查」。一般錯誤或延遲不適用，實作者不得自審。
 - 已建立獨立 `TECH_REVIEWER` Review Work Item；QA / Security依 Risk Policy自動加入。
 - Required Independent Reviews與 `IMPLEMENTATION_GATE` 通過前不得視為完成。

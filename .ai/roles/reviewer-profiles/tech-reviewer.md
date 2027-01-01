@@ -15,6 +15,7 @@ Parent Role：`REVIEWER`
 - Dead code、unsafe shortcut、technical debt與 unauthorized change。
 - 核對 diff scope 與實作者的 build、typecheck、lint 和變更相關測試證據，確認均綁定已推送的 commit SHA 與受審 artifact hash。
 - 讀取同一 SHA 的 GitHub Actions 完整測試套件結果。repo 尚未建立 CI 時，依 [三層測試分工](../../WORKFLOW.md#三層測試分工) 對該 SHA 執行完整套件並記錄結果。
+- 以工具、工作階段與 execution ID 核對 Maker 與 Checker 為不同執行者，Checker 未參與製作且未重用 Maker context。Codex 備援須核對 [Claude 額度用完的確認紀錄、全新工作階段與 PR 註記](../../WORKFLOW.md#claude-審查額度用完)。
 - 有 UI 變更時，針對該 SHA 走一遍受影響的使用者流程，並依 [Apple 設計規範](../../WORKFLOW.md#apple-設計規範) 逐項記錄 UI 檢查與證據。
 
 ## Required Evidence
