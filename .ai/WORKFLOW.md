@@ -147,7 +147,19 @@ Delivery Assurance PASS不自動 merge、release或 deploy；Human仍保留 busi
 
 ## Development and Release
 
-Codex 依已指派的 `IMPLEMENTER` Work Item 完成實作與修正。Claude 依既有 Role、Risk 與 Gate 在獨立的 `REVIEWER` execution 審查。Orchestrator / Harness 依既有規則指派 Reviewer Profile，各 execution 維持各自的責任與證據。
+### 跨 AI 派工與驗收（2027/01/01）
+
+任何 AI 都可發起派工。每項任務指定一位統籌窗口，從釐清範圍、分派、追蹤修正到最後驗證與向 Ivan 回報，全程由同一窗口負責。派工不授予額外權限，仍由 Orchestrator / Harness 依 Work Item、Risk 與 Gate 指派角色及 Reviewer Profile。
+
+- 預設由 Codex 負責開發、修正及大量執行，Claude 負責設計與 code review，Dot 也可依指派審查。下文及流程圖的工具名稱代表預設分工，角色可跨工具安排。已指定 Claude 的任務遇到額度用完，依下方規則等待重置，不以換人繞過。
+- 每份成果必須交由未參與製作的另一方獨立驗收。Maker Self Review 只算自檢，同一 AI 換對話或角色仍不得自審自核。例如 Claude 製作的設計稿可交由獲指派的 Dot 驗收。統籌若兼任實作者，也須取得另一方的驗收證據。
+- 統籌逐項核對驗收條件、實際交付版本、測試與獨立審查證據，向 Ivan 回報結果、連結、未驗證項目與阻礙。未驗證或仍待必要驗收時只能回報進度，不得宣稱完成。
+
+#### 規格更新期間
+
+每次派工、轉派與複審都附上 workbench revision、當前核准的 `Spec Version` 及規格來源，沿用 [Work Item](../templates/Work_Item.md) 欄位。僅規格確實不適用時可填 `N/A` 並說明原因，不得以此代替未定版本。
+
+未定決策會改變產出或驗收條件時，先暫停受影響工作，列出待決事項，避免反覆重做。規格衝突依 [Authority](AUTHORITY.md) 回報 `SPEC CONFLICT`。能確認不受影響且仍有用的部分可在原授權範圍內繼續。新版核准時，統籌同步版本與差異給執行及驗收雙方，更新相關 Work Item，核對已做成果並重驗受影響部分，再恢復派工。
 
 ### 三層測試分工
 
@@ -171,6 +183,7 @@ Codex 依已指派的 `IMPLEMENTER` Work Item 完成實作與修正。Claude 依
 ```text
 請依已指派的 REVIEWER Work Item 與 Review Profile 獨立審查。
 
+workbench revision、Spec Version 與規格來源、統籌窗口
 Work Item、Review Profile 與 Gate
 GitHub 提交連結、完整 commit SHA、artifact hash 與 diff
 驗收條件、影響範圍與測試證據

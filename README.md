@@ -79,6 +79,13 @@ Code
 
 詳細載入方式見 `docs/tool_adapters.md`。
 
+### 新專案如何追蹤共用規則
+
+1. 在專案根目錄建立 `AGENTS.md`，連到 [workbench](https://github.com/ivan-tsai1207/ai-project-workbench) 的 `AGENTS.md` 與其指向的 canonical 文件。記錄目前採用的 **workbench revision（已核准的完整 commit SHA）**、專案 **Spec Version** 與規格路徑。連結用 `/blob/<SHA>/AGENTS.md` 固定版本。多功能專案可指向版本索引，派工時填入該功能的實際版本。
+2. 根目錄 `CLAUDE.md` 先指向同層 `AGENTS.md`，再引用同一 revision 的 workbench `CLAUDE.md`。兩個入口共用一份版本紀錄，保留相容的本地限制。遇到衝突依 [Authority](.ai/AUTHORITY.md) 處理。
+3. 首次接入、新任務派工前、收到規範或規格更新通知時，比對 workbench 的 main SHA 與專案核准的規格版本。交接及驗收前再核對派工版本。未合併的 PR 只列為待核准依賴，不當作現行規則。
+4. 版本未變時沿用該版本的必要內容。版本有變時只查相關 diff、受影響條文及任務必讀的 Tier 1 文件，不逐次重讀整個 repo。核准採用後同步更新入口紀錄與派工資料，依 [跨 AI 派工流程](.ai/WORKFLOW.md#development-and-release) 處理進行中的工作。
+
 專案 repo：
 
 ```text
