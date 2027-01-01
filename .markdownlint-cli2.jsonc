@@ -1,0 +1,14 @@
+{
+  "globs": ["**/*.md"],
+  "gitignore": true,
+  "config": {
+    // Allow two blank lines between blocks.
+    "MD012": { "maximum": 2 },
+    // Keep long Chinese paragraphs, links, and table cells intact.
+    "MD013": false,
+    // References can use bare URLs.
+    "MD034": false,
+    // Allow readable table cells with mixed separator spacing.
+    "MD060": false
+  }
+}
