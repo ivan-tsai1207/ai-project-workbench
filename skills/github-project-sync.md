@@ -17,22 +17,23 @@
 ## 一般 Git Strategy
 
 - 一般 Agent 不直接修改 `main` 或 `develop`。
+- 執行者不得直接推送 `main` 或預設分支，禁止 force-push。
 - 從最新 `develop` 建立 work branch。
-- Work branch 透過 PR merge 回 `develop`，合併須符合既有 Gate 與核准要求。
-- Release 需取得核准後，才能由 `develop` merge / release 到 `main`。
+- Work branch 合併至 `develop` 與 `develop` 合併至 `main` 均透過 PR，由該 repo 的授權合併者依 [PR 合併權限](../.ai/WORKFLOW.md#pr-合併權限)執行。正式環境部署須經 Ivan 批准。
 - 推送工作分支前同步 target branch，涉及程式碼時先完成 Maker Self Review。接著推送 GitHub 並核對遠端 SHA，再依 [Development and Release](../.ai/WORKFLOW.md#development-and-release) 執行 CI 與獨立審查。推送工作分支是審查前的預期步驟。
-- 一般開發禁止直接推送 `main` 與 force push。
 - PR 內容需包含概要、更新內容、影響範圍、測試結果、風險與注意事項。
+- Commit 訊息與 PR 說明只寫本次改動或 PR 做了什麼，不得記載指示來源、人名、時間或背景經過。詳見 [Commit 訊息與 PR 說明](../.ai/WORKFLOW.md#commit-訊息與-pr-說明)與 [PR 範本](../templates/PR_Template.md)。
 
 ```text
 develop
 → work branch
 → 推送工作分支並核對 SHA
 → CI 與獨立審查
-→ PR
+→ 授權合併者合併 PR
 → develop
-→ release approval
+→ 授權合併者合併 PR
 → main
+→ 取得正式部署核准後上線
 ```
 
 本 skill 不建立第二套 Git strategy；framework repo 的維護例外與高風險確認仍依 repository-level `AGENTS.md` 及較高層級治理規則。

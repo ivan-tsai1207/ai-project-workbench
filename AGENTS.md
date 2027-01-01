@@ -35,6 +35,7 @@
 - Authority 與衝突處理：`.ai/AUTHORITY.md`
 - Lifecycle 與 handoff：`.ai/WORKFLOW.md`。派工前依 [Development and Release](.ai/WORKFLOW.md#development-and-release) 確認統籌窗口（Grok Bot／Mia，僅額度用完由 ChatGPT Dot 接手）、規格版本及獨立驗收方。
 - 三層測試分工、先推送工作分支再驗證、Claude 審查、[Codex 額度備援條件](.ai/WORKFLOW.md#claude-審查額度用完)與上線依 [Development and Release](.ai/WORKFLOW.md#development-and-release)。
+- 分支推送限制、各 repo 的授權合併者及正式部署核准依 [PR 合併權限](.ai/WORKFLOW.md#pr-合併權限)。送出提交與 PR 時，遵守 [Commit 訊息與 PR 說明](.ai/WORKFLOW.md#commit-訊息與-pr-說明)。
 - 有 UI 的專案依 [Apple 設計規範](.ai/WORKFLOW.md#apple-設計規範) 設計與審查。實作 UI 前須讀取已安裝的 skill，安裝與載入見 [`apple-design`](skills/apple-design/README.md)。
 - Project Intake：`.ai/PROJECT_INTAKE_CONTRACT.md`
 - Runtime enforcement：`.ai/HARNESS_CONTRACT.md`

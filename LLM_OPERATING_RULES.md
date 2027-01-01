@@ -66,16 +66,16 @@
 - `RELEASE_GATE`：只有 required Delivery Assurance通過，且測試、資安、traceability與Living Spec完成後，才可成為 release候選。
 
 - **三層測試分工。** 實作者執行 build、typecheck、lint 與本次變更相關的測試。GitHub Actions CI 對實際推送的 SHA 執行完整測試套件。獲指派的獨立審查者（預設 Claude）讀取同一 SHA 的 CI 結果並審查程式碼。有 UI 變更時，走查受影響的使用者流程並做 Apple 設計審查。repo 尚未建立 GitHub Actions CI 時，該審查者在已推送 SHA 的乾淨 checkout 執行完整測試套件。審查者一次列出本輪所有測試失敗、程式問題與設計問題。詳見 [三層測試分工](.ai/WORKFLOW.md#三層測試分工)。
-- **先推 GitHub，再驗證。** 完成 Maker Self Review 後，推送工作分支並核對遠端 SHA。工作分支的推送應在獨立審查前進行，CI 驗證與獨立審查都以已推送的 SHA 為準。一般開發禁止直接推送 `main` 與 force push。詳見 [Development and Release](.ai/WORKFLOW.md#development-and-release)。
+- **先推 GitHub，再驗證。** 完成 Maker Self Review 後，推送工作分支並核對遠端 SHA。工作分支的推送應在獨立審查前進行，CI 驗證與獨立審查都以已推送的 SHA 為準。詳見 [Development and Release](.ai/WORKFLOW.md#development-and-release)。
 
 Reviewer decision使用 `PASS / REQUEST_CHANGES / BLOCK`；GateResult使用 `PASS / FAILED / NEEDS_CLARIFICATION`，不得混用。Required Reviewer set由 Orchestrator / Harness依 Work Item、Risk與 artifact type計算，Agent不得自行選擇或省略。
 
 ## 框架 repo 分支策略
 
-- `main` 是穩定正式版，更新前必須取得使用者確認。
+- `main` 是穩定正式版，僅由授權合併者透過 PR 更新。執行者不得直接推送 `main` 或預設分支，禁止 force-push。各 repo 的合併條件及正式環境部署核准依 [PR 合併權限](.ai/WORKFLOW.md#pr-合併權限)。
 - `develop` 是下一版整合區，更新後需回報更新內容，並注意其他 agent 可能讀到新版規則。
 - 日常框架維護需從 `develop` 建立工作 branch；若使用者明確要求，才可直接 commit 到 `develop`。
-- merge 或更新到 `main` 時，必須告知本次更新內容與影響範圍。
+- 合併到 `main` 後，回報本次更新內容與影響範圍。Commit 訊息與 PR 說明依 [Workflow 的撰寫規則](.ai/WORKFLOW.md#commit-訊息與-pr-說明)。
 
 ## 模式指定
 

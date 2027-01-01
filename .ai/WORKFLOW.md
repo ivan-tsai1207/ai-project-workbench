@@ -61,7 +61,7 @@ DELIVERY_ASSURANCE_GATE
   ↓
 RELEASE_GATE
   ↓
-PR / Review / Merge
+PR / Review / Merge（由 repo 的授權合併者合併）
   ↓
 Living Spec Update
 ```
@@ -143,7 +143,7 @@ Final Assurer只驗證 completion chain與 finding closure，不得自行修改�
 
 Required reviews與 existing phase Gates完成後，Orchestrator建立 immutable delivery candidate manifest與 `DELIVERY_ASSURANCE_REVIEWER` Work Item。`OPEN BLOCKING` finding、missing review、stale artifact hash、unresolved SPEC GAP / CONFLICT或 scope drift都阻止 `DELIVERY_ASSURANCE_GATE` PASS。
 
-Delivery Assurance PASS不自動 merge、release或 deploy；Human仍保留 business approval、accepted risk、high-risk side effect與 release / production decision。
+Delivery Assurance PASS不自動 merge、release或 deploy；Human仍保留 business approval、accepted risk、high-risk side effect與 release / production decision。PR 合併依[合併權限](#pr-合併權限)辦理。
 
 ## Development and Release
 
@@ -172,11 +172,28 @@ Delivery Assurance PASS不自動 merge、release或 deploy；Human仍保留 busi
 新專案可採用 [GitHub Actions CI 範本](../templates/ci/README.md)，讓 CI 對實際推送的 SHA 執行專案完整測試套件。repo 尚未建立 CI 時，由審查者（預設 Claude）在同一 SHA 的乾淨 checkout 執行完整套件。
 
 1. **開發。** 依 Work Item 確認驗收條件、影響範圍與測試方式，沿用專案的 Git 分支策略。完成實作與 Maker Self Review，記錄未執行的適用檢查及原因與影響。
-2. **先推 GitHub，再驗證。** 完成 Maker Self Review 後，推送工作分支並核對遠端 commit SHA。工作分支的推送是 CI 與獨立審查的前置步驟，允許並應在審查通過前執行。一般開發禁止直接推送 `main` 與 force push，合併依既有 Git 規則與核准程序辦理。
+2. **先推 GitHub，再驗證。** 完成 Maker Self Review 後，依 [Commit 訊息與 PR 說明](#commit-訊息與-pr-說明)撰寫 commit 訊息，推送工作分支並核對遠端 commit SHA。工作分支的推送是 CI 與獨立審查的前置步驟，允許並應在審查通過前執行。分支推送限制及合併程序依 [PR 合併權限](#pr-合併權限)辦理。
 3. **送交獲指派的獨立審查者。** 提供 GitHub 提交連結、diff、Work Item 驗收條件與實作者的測試證據。審查者核對該 SHA 的 CI 結果，或在 repo 尚未建立 CI 時親自跑完整套件，再依指派的 Read Scope 完成程式碼與適用的 UI 審查。資料庫變更仍須在測試庫演練遷移及還原，並提供同一 SHA 的證據。審查紀錄須附 SHA、artifact hash、CI run 或執行指令、親自走查的流程、finding 與 `PASS / REQUEST_CHANGES / BLOCK`。應有的 CI 結果缺失或 SHA 不符時，須列為 finding。
 4. **整批修正並重驗。** 審查者在一份交接報告列出該輪所有問題，保留各指派 Profile 的審查證據。實作者一次修正本輪退回的程式、測試與 UI 實作問題，再整批送回複審。需變更正式規格或 Design Contract 的 finding 依既有責任退回對應 owner。修正後推送新提交，對新 SHA 重做三層驗證與獨立審查。PR 合併產生新 SHA 時，也以實際預定部署的 SHA 重新驗證和審查。
-5. **核准後上線。** 依 [Release Gate](gates/release-gate.md) 確認必要測試、獨立審查、既有 Gates 與 Delivery Assurance 均已通過。取得 Ivan 正式上線的 Human approval 後，由具部署權限的執行者依專案順序部署已驗證 SHA。有資料庫變更時，沿用已演練的遷移順序。
+5. **合併 PR，核准後上線。** 依 [Release Gate](gates/release-gate.md) 確認必要測試、獨立審查、既有 Gates 與 Delivery Assurance 均已通過，再由 [repo 的授權合併者](#pr-合併權限)合併 PR。正式環境部署須取得 Ivan 核准，由具部署權限的執行者依專案順序部署已驗證 SHA。有資料庫變更時，沿用已演練的遷移順序。
 6. **核對正式環境。** 比對正式站或服務的部署版本與 GitHub SHA，驗證本次變更的核心流程。記錄 GitHub 提交、測試結果、獨立審查結論、正式網址或部署識別碼，以及待驗證項目。
+
+### PR 合併權限
+
+- 執行者不得直接推送 `main` 或預設分支。所有分支均禁止 force-push。合併一律透過 PR，由該 repo 的授權合併者在符合適用 Gate 後執行。新 repo 的首次初始化依 [Project Intake](PROJECT_INTAKE_CONTRACT.md#14-git-strategy-and-bootstrap-exception)由 Repo Provisioner 執行。
+- `ivan-tsai1207/ai-project-workbench`、`ivan-tsai1207/alion-hr-ivan-sandbox-frontend`、`ivan-tsai1207/alion-hr-ivan-sandbox-backend` 的 PR 由統籌窗口 Grok Bot（Mia）合併。合併前須同時符合三項條件：
+  1. Claude 對已推送的 PR head SHA 獨立審查並給出 `PASS`。只有依[既有備援規則](#claude-審查額度用完)確認 Claude 額度用完時，才採用符合備援條件的 Codex 獨立審查 `PASS`。
+  2. 已推送的 PR head SHA 的 CI 全部通過。
+  3. Mia 自行核對 PR 內容。
+
+  合併後由 Mia 向 Ivan 回報。統籌工作交接時，仍由本節指定的授權合併者執行合併。
+- Alion-Tech 公司 repo 的 PR 由 Kevin 合併。Ivan 在公司 repo 只能開 PR，沒有合併權限。
+- 正式環境部署須經 Ivan 批准。
+
+### Commit 訊息與 PR 說明
+
+- Commit 訊息與 PR 說明只寫這個改動或這支 PR 做了什麼。不得寫指示來源、人名、時間或背景經過。
+- PR 可附與本次變更直接相關的測試和獨立審查證據。依 [PR 範本](../templates/PR_Template.md) 填寫必要審查資訊，並依[既有備援規則](#claude-審查額度用完)填寫適用的 PR 註記。
 
 ### Claude 審查交接
 

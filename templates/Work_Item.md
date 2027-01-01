@@ -188,6 +188,7 @@ Reviewed Artifact必須是可解析的 repository-relative path。多 artifact�
 ## Notes
 
 - Workbench revision、統籌窗口。平常由 Grok Bot（Mia）統籌，僅在其額度用完時由 ChatGPT Dot 接手執行至結案。交接只記進度、規格版本、證據與未完成事項。未經核准不得執行不可逆操作。
+- 涉及提交、PR 或正式部署時，依 [PR 合併權限](../.ai/WORKFLOW.md#pr-合併權限)及 [Commit 訊息與 PR 說明](../.ai/WORKFLOW.md#commit-訊息與-pr-說明)辦理。
 
 ## Validation Rules
 
