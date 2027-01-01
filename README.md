@@ -83,7 +83,7 @@ Code
 
 新專案須依 [Project Intake §10–10.1](.ai/PROJECT_INTAKE_CONTRACT.md#10-project-bootstrap-manifest) 完成 Bootstrap Manifest 與來源紀錄。固定版本連結僅供導覽，不能取代本機治理文件。根目錄 `AGENTS.md` 必須保留並驗證本機 `.ai/WORKFLOW.md#development-and-release` 可解析。workbench revision 與 `framework.version` 須指向同一已核准的完整 commit SHA（release 須解析至該 SHA），既有本機 `.ai` 治理文件也須與該版本一致。
 
-既有專案若只補兩個入口，不得宣稱已完成 bootstrap。兩個 HR sandbox 本次範圍僅限根目錄 `AGENTS.md`、`CLAUDE.md`，不新增整套 `.ai`。如需完整 bootstrap，另案交辦。
+既有專案若只補兩個入口，不得宣稱已完成 bootstrap。如需完整 bootstrap，另案交辦。
 
 1. 在專案根目錄建立 `AGENTS.md`，連到 [workbench](https://github.com/ivan-tsai1207/ai-project-workbench) 的 `AGENTS.md` 與其指向的 canonical 文件。記錄目前採用的 **workbench revision（已核准的完整 commit SHA）**、專案 **Spec Version** 與規格路徑。連結用 `/blob/<SHA>/AGENTS.md` 固定版本。多功能專案可指向版本索引，派工時填入該功能的實際版本。
 2. 使用 Claude 時，根目錄 `CLAUDE.md` 先指向同層 `AGENTS.md`，再引用同一 revision 的 workbench `CLAUDE.md`。兩個入口共用一份版本紀錄，保留相容的本地限制。遇到衝突依 [Authority](.ai/AUTHORITY.md) 處理。

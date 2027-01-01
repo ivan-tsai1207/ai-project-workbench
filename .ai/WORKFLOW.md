@@ -151,7 +151,7 @@ Delivery Assurance PASS不自動 merge、release或 deploy；Human仍保留 busi
 
 任何 AI 都可發起派工。每項任務指定一位統籌窗口，從釐清範圍、分派、追蹤修正到最後驗證與向 Ivan 回報，全程由同一窗口負責。派工不授予額外權限，仍由 Orchestrator / Harness 依 Work Item、Risk 與 Gate 指派角色及 Reviewer Profile。
 
-- 預設由 Codex 負責開發、修正及大量執行，Claude 負責設計與 code review，Dot 也可依指派審查。流程圖、交接範例、Role、Reviewer Profile 與 Gate 中的工具名稱均表示預設分工。若 Claude 是該成果的 Maker，必須指派未參與製作的其他工具執行獨立審查。所有 Profile、Gate、測試與證據要求不變。已指定 Claude 的任務遇到額度用完，依下方規則等待重置，不以換人繞過。
+- 預設由 Codex 負責開發、修正及大量執行，Claude 負責設計與 code review，Dot 也可依指派審查。本 repo 的治理文件、範本與說明（含流程圖、交接範例、Role、Reviewer Profile 與 Gate）中，指派工作時列出的工具名稱均表示預設分工。若 Claude 是該成果的 Maker，必須指派未參與製作的其他工具執行獨立審查。所有 Profile、Gate、測試與證據要求不變。已指定 Claude 的任務遇到額度用完，依下方規則等待重置，不以換人繞過。
 - 每份成果必須交由未參與製作的另一方獨立驗收。Maker Self Review 只算自檢，以工具別判定同一 AI（Claude 與 Claude Code 視為同一工具），換對話、模型標籤、角色或 execution 均不得自審自核。審查紀錄須列出 Maker 與 Checker 各自的工具名稱、不同的 execution ID 及對應的 artifact hash。例如 Claude 製作的設計稿可交由獲指派的 Dot 驗收。統籌若兼任實作者，也須取得另一方的驗收證據。
 - 統籌逐項核對驗收條件、實際交付版本、測試與獨立審查證據，向 Ivan 回報結果、連結、未驗證項目與阻礙。統籌核對不得取代既有 Gate 或 `DELIVERY_ASSURANCE_REVIEWER` 的獨立驗收。未驗證或仍待必要驗收時只能回報進度，不得宣稱完成。
 
