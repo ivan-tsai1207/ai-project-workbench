@@ -45,7 +45,7 @@ Maker Self Review
   ↓
 已建立 GitHub Actions CI 時，由 CI 對已推送的 SHA 執行完整測試套件
   ↓
-獨立 TECH_REVIEWER（Claude）審查已推送的 SHA（repo 尚未建立 GitHub Actions CI 時，由 Claude 對該 SHA 執行完整測試套件）
+獨立 TECH_REVIEWER（Claude）審查已推送的 SHA（repo 尚未建立 GitHub Actions CI 時，由獲指派的獨立審查者對該 SHA 執行完整測試套件）
   ↓
 QA_REVIEWER / SECURITY_REVIEWER when required by Risk
   ↓
@@ -151,15 +151,15 @@ Delivery Assurance PASS不自動 merge、release或 deploy；Human仍保留 busi
 
 任何 AI 都可發起派工。每項任務指定一位統籌窗口，從釐清範圍、分派、追蹤修正到最後驗證與向 Ivan 回報，全程由同一窗口負責。派工不授予額外權限，仍由 Orchestrator / Harness 依 Work Item、Risk 與 Gate 指派角色及 Reviewer Profile。
 
-- 預設由 Codex 負責開發、修正及大量執行，Claude 負責設計與 code review，Dot 也可依指派審查。下文及流程圖的工具名稱代表預設分工，角色可跨工具安排。已指定 Claude 的任務遇到額度用完，依下方規則等待重置，不以換人繞過。
-- 每份成果必須交由未參與製作的另一方獨立驗收。Maker Self Review 只算自檢，同一 AI 換對話或角色仍不得自審自核。例如 Claude 製作的設計稿可交由獲指派的 Dot 驗收。統籌若兼任實作者，也須取得另一方的驗收證據。
-- 統籌逐項核對驗收條件、實際交付版本、測試與獨立審查證據，向 Ivan 回報結果、連結、未驗證項目與阻礙。未驗證或仍待必要驗收時只能回報進度，不得宣稱完成。
+- 預設由 Codex 負責開發、修正及大量執行，Claude 負責設計與 code review，Dot 也可依指派審查。流程圖、交接範例、Role、Reviewer Profile 與 Gate 中的工具名稱均表示預設分工。若 Claude 是該成果的 Maker，必須指派未參與製作的其他工具執行獨立審查。所有 Profile、Gate、測試與證據要求不變。已指定 Claude 的任務遇到額度用完，依下方規則等待重置，不以換人繞過。
+- 每份成果必須交由未參與製作的另一方獨立驗收。Maker Self Review 只算自檢，以工具別判定同一 AI（Claude 與 Claude Code 視為同一工具），換對話、模型標籤、角色或 execution 均不得自審自核。審查紀錄須列出 Maker 與 Checker 各自的工具名稱、不同的 execution ID 及對應的 artifact hash。例如 Claude 製作的設計稿可交由獲指派的 Dot 驗收。統籌若兼任實作者，也須取得另一方的驗收證據。
+- 統籌逐項核對驗收條件、實際交付版本、測試與獨立審查證據，向 Ivan 回報結果、連結、未驗證項目與阻礙。統籌核對不得取代既有 Gate 或 `DELIVERY_ASSURANCE_REVIEWER` 的獨立驗收。未驗證或仍待必要驗收時只能回報進度，不得宣稱完成。
 
 #### 規格更新期間
 
-每次派工、轉派與複審都附上 workbench revision、當前核准的 `Spec Version` 及規格來源，沿用 [Work Item](../templates/Work_Item.md) 欄位。僅規格確實不適用時可填 `N/A` 並說明原因，不得以此代替未定版本。
+每次派工、轉派與複審都使用 [Work Item](../templates/Work_Item.md) 既有欄位。`Notes` 記錄 workbench revision 與統籌窗口，`Requirement References` 列出可解析的規格來源，`Spec Version` 填當前核准版本。僅規格確實不適用時可填 `N/A`，原因記入 `Notes`，不得以此代替未定版本。
 
-未定決策會改變產出或驗收條件時，先暫停受影響工作，列出待決事項，避免反覆重做。規格衝突依 [Authority](AUTHORITY.md) 回報 `SPEC CONFLICT`。能確認不受影響且仍有用的部分可在原授權範圍內繼續。新版核准時，統籌同步版本與差異給執行及驗收雙方，更新相關 Work Item，核對已做成果並重驗受影響部分，再恢復派工。
+未定決策會改變產出或驗收條件時，先暫停受影響工作，列出待決事項，避免反覆重做。規格衝突依 [Authority](AUTHORITY.md) 回報 `SPEC CONFLICT`。能確認不受影響且仍有用的部分可在原授權範圍內繼續。新版須寫回 canonical spec 並通過對應 Gate。統籌更新相關 Work Item，向執行及驗收雙方同步版本與差異。Harness 必須另建 execution ID，重新綁定規格版本、context 與 permissions 後才可復工。復工後核對既有成果並重驗受影響部分。
 
 ### 三層測試分工
 
@@ -167,16 +167,16 @@ Delivery Assurance PASS不自動 merge、release或 deploy；Human仍保留 busi
 |---|---|
 | 實作者（Codex） | 在 Maker Self Review 執行 build、typecheck、lint 與本次變更相關的測試，將指令與結果綁定交付 commit。 |
 | GitHub Actions CI | 對實際推送到 GitHub 的 commit SHA 執行專案完整測試套件，並保存 CI run 連結與結果。 |
-| 審查者（Claude） | 讀取同一 SHA 的 CI 結果、審查程式碼。有 UI 變更時走一遍受影響的使用者流程，並做 Apple 設計審查。repo 尚未建立 GitHub Actions CI 時，由 Claude 在該已推送 SHA 的乾淨 checkout 執行完整測試套件。一次列出本輪發現的所有測試失敗、程式問題與設計問題。 |
+| 審查者（預設 Claude） | 讀取同一 SHA 的 CI 結果、審查程式碼。有 UI 變更時走一遍受影響的使用者流程，並做 Apple 設計審查。repo 尚未建立 GitHub Actions CI 時，由獲指派的獨立審查者在該已推送 SHA 的乾淨 checkout 執行完整測試套件。一次列出本輪發現的所有測試失敗、程式問題與設計問題。 |
 
-新專案可採用 [GitHub Actions CI 範本](../templates/ci/README.md)，讓 CI 對實際推送的 SHA 執行專案完整測試套件。repo 尚未建立 CI 時，由審查者（Claude）在同一 SHA 的乾淨 checkout 執行完整套件。
+新專案可採用 [GitHub Actions CI 範本](../templates/ci/README.md)，讓 CI 對實際推送的 SHA 執行專案完整測試套件。repo 尚未建立 CI 時，由審查者（預設 Claude）在同一 SHA 的乾淨 checkout 執行完整套件。
 
 1. **開發。** 依 Work Item 確認驗收條件、影響範圍與測試方式，沿用專案的 Git 分支策略。完成實作與 Maker Self Review，記錄未執行的適用檢查及原因與影響。
 2. **先推 GitHub，再驗證。** 完成 Maker Self Review 後，推送工作分支並核對遠端 commit SHA。工作分支的推送是 CI 與獨立審查的前置步驟，允許並應在審查通過前執行。一般開發禁止直接推送 `main` 與 force push，合併依既有 Git 規則與核准程序辦理。
-3. **送 Claude 獨立審查。** 提供 GitHub 提交連結、diff、Work Item 驗收條件與實作者的測試證據。Claude 核對該 SHA 的 CI 結果，或在 repo 尚未建立 CI 時親自跑完整套件，再依指派的 Read Scope 完成程式碼與適用的 UI 審查。資料庫變更仍須在測試庫演練遷移及還原，並提供同一 SHA 的證據。審查紀錄須附 SHA、artifact hash、CI run 或執行指令、親自走查的流程、finding 與 `PASS / REQUEST_CHANGES / BLOCK`。應有的 CI 結果缺失或 SHA 不符時，須列為 finding。
-4. **整批修正並重驗。** Claude 在一份交接報告列出該輪所有問題，保留各指派 Profile 的審查證據。實作者一次修正本輪退回的程式、測試與 UI 實作問題，再整批送回複審。需變更正式規格或 Design Contract 的 finding 依既有責任退回對應 owner。修正後推送新提交，對新 SHA 重做三層驗證與獨立審查。PR 合併產生新 SHA 時，也以實際預定部署的 SHA 重新驗證和審查。
+3. **送交獲指派的獨立審查者。** 提供 GitHub 提交連結、diff、Work Item 驗收條件與實作者的測試證據。審查者核對該 SHA 的 CI 結果，或在 repo 尚未建立 CI 時親自跑完整套件，再依指派的 Read Scope 完成程式碼與適用的 UI 審查。資料庫變更仍須在測試庫演練遷移及還原，並提供同一 SHA 的證據。審查紀錄須附 SHA、artifact hash、CI run 或執行指令、親自走查的流程、finding 與 `PASS / REQUEST_CHANGES / BLOCK`。應有的 CI 結果缺失或 SHA 不符時，須列為 finding。
+4. **整批修正並重驗。** 審查者在一份交接報告列出該輪所有問題，保留各指派 Profile 的審查證據。實作者一次修正本輪退回的程式、測試與 UI 實作問題，再整批送回複審。需變更正式規格或 Design Contract 的 finding 依既有責任退回對應 owner。修正後推送新提交，對新 SHA 重做三層驗證與獨立審查。PR 合併產生新 SHA 時，也以實際預定部署的 SHA 重新驗證和審查。
 5. **核准後上線。** 依 [Release Gate](gates/release-gate.md) 確認必要測試、獨立審查、既有 Gates 與 Delivery Assurance 均已通過。取得正式上線的 Human approval 後，由具部署權限的執行者依專案順序部署已驗證 SHA。有資料庫變更時，沿用已演練的遷移順序。
-6. **核對正式環境。** 比對正式站或服務的部署版本與 GitHub SHA，驗證本次變更的核心流程。記錄 GitHub 提交、測試結果、Claude 審查結論、正式網址或部署識別碼，以及待驗證項目。
+6. **核對正式環境。** 比對正式站或服務的部署版本與 GitHub SHA，驗證本次變更的核心流程。記錄 GitHub 提交、測試結果、獨立審查結論、正式網址或部署識別碼，以及待驗證項目。
 
 ### Claude 審查交接
 
@@ -198,7 +198,7 @@ repo 尚未建立 CI 時，請對同一 SHA 執行完整測試套件。
 
 #### Claude 審查額度用完
 
-Claude 的審查額度用完時，暫停該次獨立審查，等待額度重置後由 Claude 繼續審查。發現延遲時，須向派工者或 Ivan 回報原因與預計恢復時間。若重置時間未知，須明確回報並在確認後更新。實作者（Codex）絕對不得代替審查者審查自己的成果。
+凡已指定 Claude 的審查、設計或其他任務，額度用完時均須暫停該任務，等待重置後由 Claude 繼續，不得換人繞過。發現延遲時，須向派工者或 Ivan 回報原因與預計恢復時間。若重置時間未知，須明確回報並在確認後更新。實作者（Codex）絕對不得代替審查者審查自己的成果。
 
 ## 交接規則
 

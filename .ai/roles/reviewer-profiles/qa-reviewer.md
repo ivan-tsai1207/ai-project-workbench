@@ -13,7 +13,7 @@ Acceptance Criteria、test plan / cases、test implementation、execution result
 - Regression、integration、state transition、permission behavior與 idempotency where applicable。
 - Required tests未被 skip / disable，結果可重現。
 - Test scope符合 changed behavior與 Risk；failure interpretation正確。
-- 依 [三層測試分工](../../WORKFLOW.md#三層測試分工) 核對已推送 SHA 的完整測試結果。使用 GitHub Actions CI 的 run 證據，或在 repo 尚未建立 CI 時使用同一 SHA 的 Claude 完整套件執行證據。另記錄依指派親自執行的驗收或回歸檢查。
+- 依 [三層測試分工](../../WORKFLOW.md#三層測試分工) 核對已推送 SHA 的完整測試結果。使用 GitHub Actions CI 的 run 證據，或在 repo 尚未建立 CI 時使用獲指派的獨立審查者在同一 SHA 的乾淨 checkout 執行完整套件的證據。另記錄依指派親自執行的驗收或回歸檢查。
 
 ## Required Evidence
 
