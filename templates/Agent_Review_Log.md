@@ -10,8 +10,8 @@ Canonical project path：`docs/08_agent_reviews/review_log.md`
 |---|---|
 | Evidence ID | `<evidence-id>` |
 | Execution ID | `<execution-id>` |
-| Maker / Checker | 各自的人員、工具、工作階段及 execution ID |
-| Codex 備援（僅 Claude 額度用完） | 另開新工作階段，附載明「因 Claude 額度用完改由 Codex 審查」的 PR 連結，未使用填 N/A |
+| Maker / Checker | 各自的執行者、工具、工作階段及 execution ID |
+| Codex 備援（僅 Claude 額度用完） | 記錄 Claude 額度用完的確認時間與來源（可引用既有 Notes 或證據），另開新工作階段，附載明「因 Claude 額度用完改由 Codex 審查」的 PR 連結，未使用填 N/A |
 | Work Item | `work-items/<WORK-ITEM-ID>.md` |
 | Role | `<PRODUCT_ARCHITECT \| UX_DESIGNER \| IMPLEMENTER \| REVIEWER>` |
 | Review Profile | `<canonical-profile-or-N/A>` |

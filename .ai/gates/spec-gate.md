@@ -14,6 +14,7 @@
 - 未解問題已列入 open questions 或 work item。
 - 存在由獨立 `SPEC_REVIEWER` 產生、綁定目前 Spec artifact hash 的 required review evidence。
 - Maker execution與 final Checker execution不同，且 review decision為 `PASS`。
+- 以工具、工作階段與 execution ID 核對 Maker 與 Checker 為不同執行者，Checker 未參與製作且未重用 Maker context。Codex 備援須核對 [Claude 額度用完的確認紀錄、全新工作階段與 PR 註記](../WORKFLOW.md#claude-審查額度用完)。
 
 ## Fail 條件
 

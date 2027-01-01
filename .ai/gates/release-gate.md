@@ -9,7 +9,7 @@
 - Spec Gate、Design Gate、Implementation Gate 已通過或有明確豁免。
 - Required Independent Reviews與 `DELIVERY_ASSURANCE_GATE`已通過，且 evidence綁定目前 release candidate。
 - 依 [三層測試分工](../WORKFLOW.md#三層測試分工) 核對候選 SHA 的完整測試套件結果，涵蓋專案定義的 unit / integration / E2E 測試。
-- 核對獨立審查者與 Maker 的人員、工作階段及 execution ID 均分離。使用 Codex 審查時，核對 [Claude 額度用完及 PR 註記](../WORKFLOW.md#claude-審查額度用完)與新工作階段證據。
+- 以工具、工作階段與 execution ID 核對 Maker 與 Checker 為不同執行者，Checker 未參與製作且未重用 Maker context。Codex 備援須核對 [Claude 額度用完的確認紀錄、全新工作階段與 PR 註記](../WORKFLOW.md#claude-審查額度用完)。
 - 依 [Development and Release](../WORKFLOW.md#development-and-release) 核對測試與獨立審查的 SHA，並確認預定部署版本與 GitHub 提交一致。
 - Security review 依 MVP / Standard / Formal 模式完成。
 - Migration、環境變數、外部服務與部署風險已確認。

@@ -83,6 +83,6 @@ Reviewer預設 read-only；只可在 Work Item明確授權時寫入指定 review
 - Implementation / test correction退回 `IMPLEMENTER`，QA負責 re-review evidence。
 - Security finding由 Implementer或真正 owner修正，再由 `SECURITY_REVIEWER` re-review。
 - Cross-role conflict依 Authority找 owner，不採多數決。
-- 平常由 Claude 審查。僅在確認 Claude 額度用完時，依[額度備援](../WORKFLOW.md#claude-審查額度用完)由未參與製作的另一人另開 Codex 新工作階段，獨立審查同一 SHA。PR 必須註明「因 Claude 額度用完改由 Codex 審查」。一般錯誤或延遲不適用，實作者不得自審。
+- 平常由 Claude 審查。僅在確認 Claude 額度用完時，依[額度備援](../WORKFLOW.md#claude-審查額度用完)由未參與製作的獨立執行者另開 Codex 新工作階段，獨立審查同一 SHA。PR 必須註明「因 Claude 額度用完改由 Codex 審查」。一般錯誤或延遲不適用，實作者不得自審。
 
 Artifact hash改變後，舊 PASS立即失效。Required review缺失、self approval、open blocking finding或 evidence不完整時不得交給 Gate作 PASS候選。

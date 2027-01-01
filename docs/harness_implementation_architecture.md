@@ -163,7 +163,7 @@ RECEIVED
 
 Role 決定 workflow authority；vendor 只決定 runtime adapter。`UX_DESIGNER` 可選 Claude-compatible adapter，`IMPLEMENTER` 可選 Codex 或 Claude-compatible adapter，`REVIEWER` 須先符合 [Workflow 審查指派條件](../.ai/WORKFLOW.md#claude-審查額度用完) 才可使用相容的 review adapter，但 vendor 不得修改 Role、Phase、Scope 或 Gate。
 
-Codex may independently review and approve only on confirmed Claude quota exhaustion, with a different reviewer, a fresh session, a distinct execution ID and the required PR notice. Adapter preference, errors and delays do not authorize fallback.
+Only confirmed Claude quota exhaustion allows a Codex reviewer to issue a review PASS. The reviewer must be an independent executor (AI or human) who did not produce the artifact. Record the tool, fresh session, distinct execution ID and required PR notice. Never reuse Maker context. Adapter preference, errors and delays do not authorize fallback. A review PASS does not grant Gate approval or authorize a merge or production release.
 
 ### 2.3 Repository Provisioning and Bootstrap Architecture
 

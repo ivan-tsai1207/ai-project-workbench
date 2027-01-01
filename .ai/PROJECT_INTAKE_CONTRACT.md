@@ -378,7 +378,7 @@ Harness
 → IMPLEMENTATION_GATE
 ```
 
-Source code 必須保存在 Project Repo 的 `src/**`、`app/**`、`tests/**`、`migrations/**` 或 Architecture 定義的等價路徑，不得只留在 Claude、Codex 或其他 Agent session。repo 尚未建立 CI 時，由獲指派的獨立審查者 對已推送 SHA 執行完整測試套件。交接依 [Development and Release](WORKFLOW.md#development-and-release)。
+Source code 必須保存在 Project Repo 的 `src/**`、`app/**`、`tests/**`、`migrations/**` 或 Architecture 定義的等價路徑，不得只留在 Claude、Codex 或其他 Agent session。repo 尚未建立 CI 時，由獲指派的獨立審查者對已推送 SHA 執行完整測試套件。交接依 [Development and Release](WORKFLOW.md#development-and-release)。
 
 ## 13. Internal Work Items and Agent Selection
 
@@ -395,7 +395,7 @@ Agent 選擇以 Role 為核心：
 | `PRODUCT_ARCHITECT` | 選擇適合規劃與規格工作的 Agent adapter |
 | `UX_DESIGNER` | 選擇具設計能力且符合 boundary 的 Agent adapter |
 | `IMPLEMENTER` | 選擇具實作能力且符合 boundary 的 Agent adapter |
-| `REVIEWER` | 選擇可讀取 evidence 並執行 gate review 的 Agent adapter |
+| `REVIEWER` | 依 [Workflow 審查指派條件](WORKFLOW.md#development-and-release) 選擇可讀取 evidence 並執行 gate review 的 Agent adapter |
 
 Claude、Codex 或其他 vendor 是 runtime adapter selection，不是 Product Workflow Authority，也不得改寫 Role、Gate 或 canonical specs。
 

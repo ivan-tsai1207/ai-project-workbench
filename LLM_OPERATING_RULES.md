@@ -18,7 +18,7 @@
 - `.ai/AUTHORITY.md` 定義規格衝突時的權威順序。
 - `.ai/WORKFLOW.md` 定義 ChatGPT / Claude / Codex 的交接流程。
 - 平常由 Grok Bot（Mia）統籌，僅在其額度用完時由 ChatGPT Dot 接手執行至結案。交接沿用 Work Item 記錄進度、規格版本、證據與未完成事項。未經核准不得執行不可逆操作。
-- 平常由 Claude 審查。僅確認 Claude 額度用完時，才可由未參與製作的另一人另開 Codex 新工作階段獨立審查同一 SHA，PR 須註明「因 Claude 額度用完改由 Codex 審查」。一般錯誤或延遲不適用。角色分工及驗收要求依 [Workflow](.ai/WORKFLOW.md#development-and-release)。
+- 平常由 Claude 審查。僅確認 Claude 額度用完時，才可由未參與製作的獨立執行者另開 Codex 新工作階段獨立審查同一 SHA，PR 須註明「因 Claude 額度用完改由 Codex 審查」。一般錯誤或延遲不適用。角色分工及驗收要求依 [Workflow](.ai/WORKFLOW.md#development-and-release)。
 - `.ai/HARNESS_CONTRACT.md` 將既有治理規則轉換成 vendor-neutral runtime boundary，但不加入 Authority hierarchy。
 - `specs/<feature>/spec.md` 是功能開發的 Living Feature Spec。
 - `design/<feature>/screens/<SCREEN-ID>.md` 是 UX Contract，不得新增未授權 product capability。

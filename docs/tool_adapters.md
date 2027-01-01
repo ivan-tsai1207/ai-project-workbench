@@ -55,7 +55,7 @@
 
 ## 不同工具的責任分工
 
-平常由 Grok Bot（Mia）統籌，僅在其額度用完時由 ChatGPT Dot 接手執行至結案。平常由 Claude 審查。僅確認 Claude 額度用完時，才可由未參與製作的另一人另開 Codex 新工作階段獨立審查同一 SHA，PR 須註明「因 Claude 額度用完改由 Codex 審查」。一般錯誤或延遲不適用。指派與驗收依 [Workflow](../.ai/WORKFLOW.md#development-and-release)。
+平常由 Grok Bot（Mia）統籌，僅在其額度用完時由 ChatGPT Dot 接手執行至結案。平常由 Claude 審查。僅確認 Claude 額度用完時，才可由未參與製作的獨立執行者另開 Codex 新工作階段獨立審查同一 SHA，PR 須註明「因 Claude 額度用完改由 Codex 審查」。一般錯誤或延遲不適用。指派與驗收依 [Workflow](../.ai/WORKFLOW.md#development-and-release)。
 
 | 工具 | 主要入口 | 適合用途 |
 |---|---|---|
