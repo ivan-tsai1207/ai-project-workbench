@@ -13,4 +13,4 @@
 4. 採用 Postgres 版時，依專案調整 `image` 的版本與測試連線變數。`DATABASE_URL`、service 的帳密與資料庫名稱、port mapping 和 health check 要維持一致。測試若需事先建立 schema 或執行遷移，請在首個需要資料庫 schema 的步驟前加入專案的測試資料庫初始化指令。
 5. 推送工作分支後，確認 GitHub Actions 的 run SHA 與遠端分支 SHA 相符，並保留 run 連結及結果。
 
-本範本對應 [三層測試分工](../../.ai/WORKFLOW.md#三層測試分工) 的 GitHub Actions CI 層，由 CI 對實際推送的 SHA 執行完整測試套件。repo 尚未建立 CI 時，由審查者（Claude）在同一 SHA 的乾淨 checkout 執行完整套件。
+本範本對應 [三層測試分工](../../.ai/WORKFLOW.md#三層測試分工) 的 GitHub Actions CI 層，由 CI 對實際推送的 SHA 執行完整測試套件。repo 尚未建立 CI 時，由獲指派的獨立審查者在同一 SHA 的乾淨 checkout 執行完整套件。

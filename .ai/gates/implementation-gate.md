@@ -13,6 +13,7 @@
 - UI 符合 Screen Spec 與 Design Token Mapping。
 - 依 [三層測試分工](../WORKFLOW.md#三層測試分工) 核對實作者的 build、typecheck、lint、變更相關測試與其他專案要求的適用檢查證據。
 - GitHub Actions CI 已對實際推送的 SHA 完成完整測試套件。repo 尚未建立 CI 時，獲指派的獨立審查者已在同一 SHA 的乾淨 checkout 執行完整套件並記錄結果。
+- 核對獨立審查者與 Maker 的人員、工作階段及 execution ID 均分離。使用 Codex 審查時，核對 [Claude 額度用完及 PR 註記](../WORKFLOW.md#claude-審查額度用完)與新工作階段證據。
 - 有 UI 變更時，獲指派的獨立審查者已對同一 SHA 走查受影響流程，並記錄逐項 Apple 設計審查結果。
 - 存在獨立 `TECH_REVIEWER` evidence，decision為 `PASS`且綁定目前 implementation artifact / commit hash。
 - `QA_REVIEWER`與 `SECURITY_REVIEWER` evidence依 Work Item Risk Class與 canonical Risk Policy完成。

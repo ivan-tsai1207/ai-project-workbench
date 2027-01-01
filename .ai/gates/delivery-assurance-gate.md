@@ -20,6 +20,7 @@ Required Gates: DELIVERY_ASSURANCE_GATE
 - Delivery candidate artifact / commit與 reviewed manifest已固定並有 SHA-256。
 - Required Work Items、Acceptance Criteria與 Professional Baselines完成。
 - Required Reviewer Profiles由 Orchestrator / Harness指派並完成 independent executions。
+- 核對獨立審查者與 Maker 的人員、工作階段及 execution ID 均分離。使用 Codex 審查時，核對 [Claude 額度用完及 PR 註記](../WORKFLOW.md#claude-審查額度用完)與新工作階段證據。
 - Maker與 final Checker execution IDs不同；Assurer未參與原始 artifact production。
 - Existing phase Gates全部通過且綁定同一 candidate revisions。
 - 無 `OPEN BLOCKING` finding、unresolved SPEC GAP / CONFLICT或 unauthorized scope change。

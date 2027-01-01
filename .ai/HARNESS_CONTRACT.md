@@ -92,6 +92,7 @@ Role binding 必須使用下列固定映射：
 - `REVIEWER` 必須另外綁定 `.ai/roles/reviewer-profiles/<review-profile>.md`；profile是 subordinate responsibility，不是第五個 Role或 permission source。
 - Reviewer Profile由 Orchestrator / Harness指派；一個 execution只能有一個 primary profile，Agent不得自選或切換。
 - Maker execution ID不得等於 final Checker execution ID。只更換 prompt、model label或 role文字不構成新的 independent execution。
+- 審查指派依 [Workflow](WORKFLOW.md#claude-審查額度用完) 核對人員、工作階段與工具。Codex 備援須另開新工作階段並保留指定 PR 註記，不得重用 Maker context 或放寬權限。
 
 ## 4. Context Compiler
 

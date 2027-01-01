@@ -23,6 +23,8 @@ Work Item
 
 ## Claude Adapter Boundary
 
+- 統籌交接依 [Workflow](.ai/WORKFLOW.md#development-and-release)。Claude 為預設審查者，只有確認額度用完才適用 [Codex 備援](.ai/WORKFLOW.md#claude-審查額度用完)，一般錯誤或延遲不適用。
+
 - Claude adapter 不得以 prompt、memory、project knowledge 或 tool capability 擴張 canonical Role、Read / Write Scope、Risk、Gate 或 permission。
 - 不得預設將 `.ai/**`、`docs/**`、`skills/**`、`templates/**` 或完整 repository 加入 project knowledge。
 - 額外 context 必須通過 Role、Work Item Read Scope、Policy 與 Context Budget，並記錄載入原因。

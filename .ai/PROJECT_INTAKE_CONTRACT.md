@@ -378,7 +378,7 @@ Harness
 → IMPLEMENTATION_GATE
 ```
 
-Source code 必須保存在 Project Repo 的 `src/**`、`app/**`、`tests/**`、`migrations/**` 或 Architecture 定義的等價路徑，不得只留在 Claude、Codex 或其他 Agent session。repo 尚未建立 CI 時，由 Claude 對已推送 SHA 執行完整測試套件。交接依 [Development and Release](WORKFLOW.md#development-and-release)。
+Source code 必須保存在 Project Repo 的 `src/**`、`app/**`、`tests/**`、`migrations/**` 或 Architecture 定義的等價路徑，不得只留在 Claude、Codex 或其他 Agent session。repo 尚未建立 CI 時，由獲指派的獨立審查者 對已推送 SHA 執行完整測試套件。交接依 [Development and Release](WORKFLOW.md#development-and-release)。
 
 ## 13. Internal Work Items and Agent Selection
 
