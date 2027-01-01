@@ -26,5 +26,5 @@ https://github.com/ivan-tsai1207/ai-system-delivery-framework
 
 Review routing只能使用：Work Item -> Role: REVIEWER -> assigned Reviewer Profile -> Risk -> active Gate。agent_roles/**與docs/review_role_matrix.md不是Reviewer authority。
 
-若required artifact無法讀取，請回報缺少的exact path；不要用模型記憶或對話推論補寫。規格不足時提出Change Request，規格衝突時停止並回報SPEC CONFLICT。
+若required artifact無法讀取，請回報缺少的exact path；不要用模型記憶或對話推論補寫。規格不足時提出Change Request，規格衝突時停止受影響的工作並回報SPEC CONFLICT。
 ```

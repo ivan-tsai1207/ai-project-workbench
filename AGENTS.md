@@ -25,7 +25,7 @@
 - Authority、Role、Reviewer Profile、Risk、Gate 與 scope 只能來自 canonical governance 與 assigned Work Item。
 - Review routing 使用 `Work Item -> Role: REVIEWER -> assigned Reviewer Profile -> Risk -> active Gate`。`agent_roles/**` 與 `docs/review_role_matrix.md` 只能作非 canonical navigation / professional reference。
 - 不得擴張 Read Scope、Write Scope、Role、Gate 或 tool permission；Forbidden Scope 永遠優先。
-- 規格不足時提出 Change Request；規格衝突時停止並回報 `SPEC CONFLICT`。
+- 規格不足時提出 Change Request；規格衝突時停止受影響的工作並回報 `SPEC CONFLICT`。
 - Maker 不得 final approve 自己的 artifact；artifact hash 改變後，既有 review evidence 失效。
 - 高風險或 restricted operation 依 Constitution、Workflow 與 active Gate 取得必要 Human approval。
 - 初始 context 必須 small-by-default；額外 context 需經 Role、Read Scope、Policy 與 budget 驗證並留下 audit evidence。
@@ -33,7 +33,7 @@
 ## Detailed Rules
 
 - Authority 與衝突處理：`.ai/AUTHORITY.md`
-- Lifecycle 與 handoff：`.ai/WORKFLOW.md`
+- Lifecycle 與 handoff：`.ai/WORKFLOW.md`。派工前依 [Development and Release](.ai/WORKFLOW.md#development-and-release) 確認統籌窗口、規格版本及獨立驗收方。
 - 三層測試分工、先推送工作分支再驗證、Claude 審查與上線依 [Development and Release](.ai/WORKFLOW.md#development-and-release)。
 - 有 UI 的專案依 [Apple 設計規範](.ai/WORKFLOW.md#apple-設計規範) 設計與審查。實作 UI 前須讀取已安裝的 skill，安裝與載入見 [`apple-design`](skills/apple-design/README.md)。
 - Project Intake：`.ai/PROJECT_INTAKE_CONTRACT.md`
